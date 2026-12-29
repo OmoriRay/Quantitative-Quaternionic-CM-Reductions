@@ -70,38 +70,107 @@ def matrices(fault=""):
     print("Matrices: 6561 each of companion, eigenline and common-field pairs")
 
 
+def series_case(p, ramified, delta, fault):
+    # Basis 1,w,pi,w*pi. w^2 = c + d*w is irreducible modulo p.
+    # pi^2 = a + b*pi. In the inert case only the first two slots occur.
+    c, d = {2: (-1, -1), 3: (-1, 0), 5: (2, 0)}[p]
+    a, b = (-2, 2) if delta == 2 else (p, 0)
+    zero = (0, 0, 0, 0)
+    one = (1, 0, 0, 0)
+    w = (0, 1, 0, 0)
+    prime = (p, 0, 0, 0)
+    pi = (0, 0, 1, 0) if ramified else prime
+
+    def add(x, y, sign=1):
+        return tuple(u+sign*v for u, v in zip(x, y))
+
+    def times(x, y):
+        u, v, s, t = x
+        i, j, k, l = y
+        m, n = s*k+c*t*l, s*l+t*k+d*t*l
+        return (u*i+c*v*j+a*m, u*j+v*i+d*v*j+a*n,
+                u*k+s*i+c*(v*l+t*j)+b*m,
+                u*l+v*k+s*j+t*i+d*(v*l+t*j)+b*n)
+
+    def divisible(x, n):
+        # (pi^2) = (p) in either ramified ring.
+        for i, v in enumerate(x):
+            exponent = (n+int(i < 2))//2 if ramified else n
+            if Q(v, p**exponent).denominator % p == 0:
+                return False
+        return True
+
+    # Sparse series modulo X^(p+1), all with zero constant term.
+    def compose(f, g):
+        power, result = {0: one}, {}
+        for k in range(1, p+1):
+            nxt = {}
+            for i, x in power.items():
+                for j, y in g.items():
+                    if i+j <= p:
+                        nxt[i+j] = add(nxt.get(i+j, zero), times(x, y))
+            power = nxt
+            if k in f:
+                for i, x in power.items():
+                    result[i] = add(result.get(i, zero), times(f[k], x))
+        return result
+
+    lt = {1: pi, p if ramified else p*p: one}
+    P = {1: prime}
+    diff = (p-p**p, 0, 0, 0)
+    if ramified:
+        power = one
+        for _ in range(p):
+            power = times(power, pi)
+        den = add(pi, power, -1)
+        # Divide by pi-p^p using its quadratic conjugate and norm.
+        conj = (den[0]+b*den[2], 0, -den[2], 0)
+        numerator = p if fault == "quotient" else p-p**p
+        denominator = times(den, conj)[0]
+        P[p] = tuple(Q(numerator*x, denominator) for x in conj)
+        check(compose(P, lt) == compose(lt, P) and divisible(P[p], 1)
+              and not divisible(P[p], 2), "quotient")
+        h = {1: w, p: one}
+        wp = one
+        for _ in range(p):
+            wp = times(wp, w)
+        expected = add(times(P[p], add(wp, w, -1)), diff)
+    else:
+        h, expected = {p: one}, diff
+
+    def obstruction(g):
+        left, right = compose(P, g), compose(g, P)
+        return add(left.get(p, zero), right.get(p, zero), -1)
+
+    if fault == "degree":
+        h[p] = w
+    check(obstruction(h) == expected, "degree")
+    step = one
+    for n in range(1, 7):
+        step = times(step, pi)
+        actual = obstruction(h)
+        check(actual == expected and divisible(actual, n)
+              and not divisible(actual, n+1), "propagation")
+        lifted = compose({1: prime, p: one} if fault == "propagation" else lt, h)
+        for k in range(1, p+1):
+            changed = h.copy()
+            scale = one if fault == "representative" and k == 1 else step
+            changed[k] = add(changed.get(k, zero), times(scale, w))
+            check(divisible(add(obstruction(changed), actual, -1), n+1),
+                  "representative")
+            perturbed = compose(lt, changed)
+            check(all(divisible(add(perturbed.get(j, zero), lifted.get(j, zero), -1), n+1)
+                      for j in range(1, p+1)), "propagation")
+        h = lifted
+        expected = times(pi, expected)
+
+
 def coefficients(fault=""):
-    for p, e in product((2, 3, 5, 7), (1, 2)):
-        # pi-adic valuation of the degree-p coefficient in [p].
-        # [pi] = pi X + X^q; compare [pi][p] with [p][pi].
-        q = p**(2//e)
-        if e == 2:
-            check(q == p and e-1 == 1, "ramification")
-        else:
-            check(q == p*p, "inertia")
-        for n, k in product(range(1, 513), range(2, 513)):
-            # [pi](a+D)-[pi](a), D in pi^n. For a nonlinear
-            # monomial containing j>=2 errors, j*n >= 2*n.
-            lower = min(n+1, k*n) - (fault == "propagation")
-            check(lower >= n+1, "propagation")
-            # A commutation error starts in degree 2. At degree p
-            # the q-fold term is absent, including at p=2.
-            first = q-1+k - (fault == "degree")*p
-            check(first > p, "degree")
-            # Changing a representative by pi^n times X^k:
-            # the right composition in degrees < p^2 costs k,
-            # the left derivative costs e, higher powers cost n.
-            bound = min(n+k, n+e, 2*n) - (fault == "representative")
-            check(bound >= n+1, "representative")
-        for k in range(2, 513):
-            for j in range(1, min(k, q)+1):
-                # v_p(binomial(q,j)) for q a p-power.
-                a, v = j, 0
-                while a % p == 0:
-                    a //= p
-                    v += 1
-                check(e*(2//e-v)+j >= 2, "binomial")
-    print("Coefficient bounds: p=2,3,5,7; e=1,2; through degree and depth 512")
+    for p in (2, 3, 5):
+        for delta in ((3, 2) if p == 2 else (1,)):
+            series_case(p, True, delta, fault)
+        series_case(p, False, 0, fault)
+    print("Exact series through degree p: p=2,3,5; both dyadic differents; depths 1-6")
 
 
 def multiply(x, y, d):
@@ -115,6 +184,30 @@ def multiply(x, y, d):
 def gram(basis, d):
     return [[sum(2*a*b*c for a, b, c in zip(x, y, (1, 43, d, 43*d)))
              for y in basis] for x in basis]
+
+
+def in_order(x, t):
+    a, b, c, h = x
+    coords = (a-b-42*t*h, 2*b-2*t*h, c-43*h, 86*h)
+    return all(i.denominator == 1 for i in coords)
+
+
+def definite_pair(basis, d, p, t, fault):
+    # beta2 = (d+1 + (1-d)i - 2ij)/2, with conductor d+1.
+    x = basis[1]
+    y = (Q(d+1, 2), Q(1-d, 2), 0, -1)
+    check(in_order(y, t), "membership")
+    xy, yx = multiply(x, y, d), multiply(y, x, d)
+    comm = tuple(u-v for u, v in zip(xy, yx))
+    b = 4*xy[0]-4*x[0]*y[0]
+    m = 43*(d+1)
+    a = (m+b)/2
+    n = gram([comm], d)[0][0]/2
+    check(4*y[0]**2-2*gram([y], d)[0][0] == -43*(d+1)**2
+          and a.denominator == 1 and 0 < a < m and n % p == 0
+          and p <= m-1 and n == a*(m-a+(fault == "definite")), "definite")
+    if d == 30:
+        check((m, b, a, n) == (1333, 1247, 1290, 55470), "d=30")
 
 
 def orders(fault=""):
@@ -133,10 +226,10 @@ def orders(fault=""):
             basis = [(1, 0, 0, 0), (Q(1, 2), Q(1, 2), 0, 0),
                      (0, 0, 1, 0), (Q(t, 2), Q(t, 86), Q(1, 2), Q(1, 86))]
             for x, y in product(basis, repeat=2):
-                a, b, c, h = multiply(x, y, d)
-                coords = (a-b-42*t*h, 2*b-2*t*h, c-43*h, 86*h)
-                check(all(i.denominator == 1 for i in coords), "closure")
+                check(in_order(multiply(x, y, d), t), "closure")
             check(det(gram(basis, d)) == d*d, "maximal order")
+            if div:
+                definite_pair(basis, d, p, t, fault)
             for r in range(6):
                 scale = p**(r + (fault == "index"))
                 lat = basis[:2]+[tuple(scale*x for x in w) for w in basis[2:]]
@@ -162,6 +255,17 @@ def corrections(fault=""):
     print("Nakkajima-Taguchi: 216 exact prime-power corrections")
 
 
+def squarefree_sigma(f):
+    result = 1
+    l = 2
+    while l*l <= f:
+        if f % l == 0:
+            result *= l+1
+            f //= l
+        l += 1
+    return result*(f+1) if f > 1 else result
+
+
 def batch(fault=""):
     s = 2*3*5*7
     # Exact sieve and first moment, compared with a divisor-by-divisor count.
@@ -183,16 +287,20 @@ def batch(fault=""):
         check(sum(Q(sigma[f], f) for f in range(y, 2*y+1))
               == sum(Q(2*y//d-(y-1)//d, d) for d in range(1, 2*y+1)),
               "moment")
-        kept = sum(sigma[f] <= (64-64*(fault == "cutoff"))*f for f in pool)
-        check(8*kept >= y, "cutoff")
+        kept = sum(sigma[f] <= 64*f for f in pool)
+        check(8*kept >= y, "retention")
+        selected = {f for f in pool if 11*sigma[f] <= (12+(fault == "cutoff"))*f}
+        reference = {f for f in pool if 11*squarefree_sigma(f) <= 12*f}
+        check(0 < len(selected) < len(pool) and selected == reference, "cutoff")
+        print(f"Cutoff 12/11: {len(selected)} of {len(pool)} retained")
         print(f"Batch Y={y}: retained fraction {Q(kept, y)} of Y")
 
 
 def main():
     start = perf_counter()
     tests = [(matrices, ("trace", "resultant", "eigenline", "factor")),
-             (coefficients, ("propagation", "degree", "representative")),
-             (orders, ("root", "index", "minor")),
+             (coefficients, ("quotient", "propagation", "degree", "representative")),
+             (orders, ("root", "index", "minor", "definite")),
              (corrections, ("sum", "bound")), (batch, ("sieve", "cutoff"))]
     caught = assertions = 0
     for test, mutations in tests:

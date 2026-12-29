@@ -17,7 +17,8 @@ bounds for individual truncated means.
 
 Both editions currently have identical sources, including the disclosure.
 OpenAI Codex assisted with the mathematics, literature search, writing
-and computational checks. Independent Stage C review is pending.
+and computational checks. The Stage C audit identified five P1 and
+five P2 findings, addressed in this draft.
 
 ## Verification
 
@@ -32,5 +33,16 @@ node .github/check.mjs
 The second command rebuilds both PDFs, converts their streams to ASCII,
 checks diagnostics, references, metadata and edition equality, and runs
 the finite certificates. Add --compare-head to compare the rebuilt page
-contents with the committed PDFs. The certificates test finite instances
-and deliberate mutations. They do not verify the general proofs.
+contents with the committed PDFs.
+
+The certificates compose exact series through degree p at p = 2, 3, 5
+for six lifting steps. They check the ramified quotient, obstruction
+coefficients, propagation and perturbations starting in degree one.
+The dyadic cases use pi^2 = 2 and pi^2 = 2*pi - 2 over the unramified
+quadratic extension with omega^2 + omega + 1 = 0.
+
+Alongside the matrix tests, common-field pairs in definite maximal orders
+with d = 30, 70, 42, 105 test strict positivity and the prime bound.
+The sieve compares the 12/11 cutoff with an independent prime-factor
+product in each batch. These finite checks include deliberate mutations
+and do not verify the general proofs.

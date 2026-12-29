@@ -104,9 +104,11 @@ For all sufficiently large $x$,
 At $p\nmid D$ a supersingular centralizer has discriminant $pD$,
 so it contains $K$ precisely when $p$ does not split in $K$.
 The ordinary contributions occur at split primes. We count the union
-and make no separate lower bound for either part. Xue \cite{Xue}
-proves infinitude of superspecial reductions under a real embedding
-hypothesis, with additional control of inertness in certain fields.
+and make no separate lower bound for either part. Xue
+\cite[Theorems~1.1 and~1.3]{Xue} proves infinitude of superspecial
+reductions when the surface is isogenous over $\C$ to its complex
+conjugate for some embedding (in particular for a real embedding),
+with inertness in certain fields under additional hypotheses.
 Chen \cite{Chen} treats discriminant six under field-of-moduli and
 local hypotheses. Those results target superspecial reduction itself.
 For an approach on Shimura curves using Hecke correspondences
@@ -149,14 +151,18 @@ Take $L$ sufficiently large in terms of $S$. We call these conductors
 admissible, also without specifying a dyadic interval.
 
 \begin{theorem}\label{B}
-The following assertions hold.
+A direction is the embedded quadratic subfield of the marked
+special centralizer at $p\nmid D$, or of $I$ in a normalized
+chart at $p\mid D$. Distinct directions have unequal images.
 \begin{enumerate}
 \item At $p\nmid D$ an ordinary marked disc has at most one CM point
 of conductor prime to $p$. Equal specialized quadratic subfields
 for optimal actions force equality of the prime-to-$p$ conductors.
 For distinct directions in a supersingular disc the commutator,
 lifting and separation formulas of
-\eqref{comm}--\eqref{sharp} hold for $p\nmid f_1f_2$.
+\eqref{comm}--\eqref{general} hold for $p\nmid f_1f_2$.
+If both embeddings are of the fixed field $K$, then
+\eqref{sharp} also holds.
 \item At $p\mid D$ distinct directions in a common normalized
 chart satisfy \eqref{resultant} and \eqref{badsep}.
 \item For admissible $f$ and $p\mid f$, marked contact with the
@@ -179,7 +185,7 @@ For admissible $f$ and $p\notin S$, $p\nmid f$,
  M_p^{\rm tr}(f)\ll_\eps \frac{\log p}{p}
                   +f^{-1/2+\eps}\log(2f).
 \]
-For each $p\mid D$ we have $M_p^{\rm tr}(f)\ll_p 1$.
+For every admissible $f$ and each $p\mid D$, we have $M_p^{\rm tr}(f)\ll_p 1$.
 The same bounds hold for individual ring class packets.
 \end{theorem}
 
@@ -462,9 +468,17 @@ We prove
 \begin{equation}\label{length}
  m_i=\begin{cases}(r+1)/2&e_i=1,\\r&e_i=2.\end{cases}
 \end{equation}
-Suppress $i$ and work in the Lubin--Tate coordinate \cite{LTCM}
+Suppress $i$ and put $O=\OO_E$. For the canonical lift $F$ with
+special endomorphism ring $R_p$, the filtration
+\[
+ \End(F\bmod\pi^{n+1})=O+\pi^n R_p\qquad(n\ge0)
+\]
+is due to Gross \cite[Proposition~3.3]{Gross} and Keating
+\cite[Section~5]{Keating}. We give the argument to make the
+length normalization and both dyadic cases explicit.
+Work in the Lubin--Tate coordinate \cite{LTCM}
 $[\pi](X)=\pi X+X^q$, $q=p^{2/e}$, taking $\pi=p$ if unramified.
-In the unramified case write $R_p=O+O\theta$, $O=\OO_E$,
+In the unramified case write $R_p=O+O\theta$,
 where $\theta$ is special Frobenius $X^p$ (the chosen law is
 defined over $\Z_p$ by uniqueness), $\theta^2=p$ and
 $\theta a=\bar a\theta$. In the ramified case take $\theta$
@@ -526,7 +540,7 @@ where embeddings fix $W$. In particular, putting $d=v_p(t_1-t_2)$,
 The first inequality uses the ultrametric triangle; the second
 uses \eqref{length} and \eqref{comm}.
 
-For the same field put $M=|d_K|f_1f_2$. Parity gives
+For two distinct images of $K$ put $M=|d_K|f_1f_2$. Parity gives
 $a=(M+b)/2\in\Z$ and definiteness gives $0<a<M$. Then
 \begin{equation}\label{sharp}
  N=a(M-a),\qquad -\log|t_1-t_2|_p\le
@@ -637,7 +651,10 @@ $\OO_B$ away from $p$. We use the Cerednik--Drinfeld theorem
 \]
 Here $\A_f^p$ denotes the finite adeles away from $p$. The actions
 are fractional linear, translation by $v_p\N$ (choosing the sign
-of the height coordinate), and left multiplication. We need the
+of the height coordinate), and left multiplication. Away from $p$
+the commuting algebra is $B^{\rm op}$ acting by right multiplication;
+we identify $B$ with it by $b\mapsto\bar b$, so the group action
+of Section~2 uses $\bar b/\N(b)=b^{-1}$ on the right. We need the
 theorem with varying level away from $p$ and its equivariance for
 the right action there. In particular an away Hecke neighbor
 changes only the last coordinate. Heights may all be taken zero:
@@ -836,7 +853,7 @@ Otherwise use \eqref{length}--\eqref{contact}.
 
 For unramified $K_p$, distance of valuation at least $r+1$
 between the two lifts implies $y\in O+p^r R_p$, by the
-coefficient calculation preceding \eqref{length}. Reduction
+coefficient calculation in the proof of \eqref{length}. Reduction
 modulo the radical gives $y\equiv\beta$, since $a$ is a unit.
 For $r\ge1$ the field component of $y$ is a root modulo $p^r$
 of the polynomial of $\beta$. Its two roots differ by a unit,
@@ -878,8 +895,10 @@ runs over right cosets of integral elementary divisors $(1,\ell)$
 at $\ell\mid f$, identity elsewhere. This convention works in
 either direction since the reversed local double coset differs
 by a central factor, which can be removed globally by a rational
-scalar and local units. For a point in the chart,
-$\gamma^p h\alpha U^p=gU^p$. Thus
+scalar and local units. With the convention of Section~4, the
+right Hecke action gives $(w,0,h\alpha U^p)$. To represent this
+point in the chart we act on the left by $\gamma\in I^\times$,
+so $\gamma^p h\alpha U^p=gU^p$ and the height stays zero. Thus
 \[
  \gamma^p\in gU^p\alpha^{-1}h^{-1},\qquad
  v_p\N(\gamma)=0 .
@@ -921,8 +940,10 @@ at $r=0$ with the original lattice, we have
        \quad(x_i,y_j\in\Lambda_r).
 \end{equation}
 At $r=0$ in the discriminant case only a fixed lower bound is
-intended. For the volume use the determinant just calculated
-and the index $p^{2r}$, since $O=K_p\cap R_p$ is saturated.
+intended. The volume factor $p^{2r}$ is measured relative to
+the fixed maximal reference lattice $R_p$ by the determinant
+calculation above. The initial enlargement to $p^{-b_2}R_p$
+multiplies covolume by the fixed factor $p^{-4b_2}$.
 For the minors complete a basis of $O$ to a basis of $R_p$.
 In each triple at least one complementary vector must occur
 by alternation, giving a factor $p^r$ on each side. In the
@@ -1258,7 +1279,7 @@ the unit fractions of $R_p$ and $O$ are both $1-p^{-2}$
 and $O\cap p^rR_p=p^rO$. In the split matrix case it is
 $\asymp_p p^{2r}$ by the same count with unit fractions
 $(1-p^{-1})(1-p^{-2})$ and $1-p^{-2}$ or $1-p^{-1}$.
-Thus $\mathfrak m_r\gg p^{2r+1}$ at moving primes and
+Thus \eqref{mass} gives $\mathfrak m_r\gg p^{2r+1}$ at moving primes and
 $\mathfrak m_r\gg_p p^{2r}$ at discriminant primes.
 
 Use the sum $\mathcal T_f$ over all right cosets at the primes
@@ -1282,7 +1303,7 @@ $\mathfrak m_r$, giving the first term by orthogonal projection.
 
 The other constituents transfer by Jacquet--Langlands to
 cuspidal forms of weight two. At $\ell\mid f$ they are spherical;
-Deligne's theorem \cite{Del} bounds the unnormalized eigenvalue
+Deligne's theorem \cite[Theorem~8.2]{Del} bounds the unnormalized eigenvalue
 by $2\sqrt\ell$, including on copies coming from lower level.
 The commuting operators are self-adjoint by inversion of the
 double coset up to scalars. Hence their product has norm at
@@ -1345,9 +1366,11 @@ all assertions of Theorem~\ref{C}.
 
 \subsection{Finite checks}
 The program \texttt{scripts/verify\_certificates.py}
-checks matrix identities, coefficient inequalities, sample
-definite orders and all their mixed three-row minors in the
-chosen bases, conductor corrections and a finite sieve.
+checks matrix identities, common-field pairs in definite maximal
+orders, mixed minors, conductor corrections and a finite sieve
+with cutoff $12/11$. Exact series through degree $p$ test the
+obstruction, its propagation and changes of representative
+including linear terms at $p=2,3,5$, with both dyadic differents.
 It also perturbs the formulas to test rejection. These are
 checks of normalizations and finite arithmetic only.
 
@@ -1389,6 +1412,10 @@ G. Faltings and C.-L. Chai, \emph{Degeneration of Abelian Varieties},
 Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~22,
 Springer, Berlin, 1990.
 
+\bibitem{Gross}
+B. H. Gross, On canonical and quasi-canonical liftings,
+Invent. Math. \textbf{84} (1986), 321--326.
+
 \bibitem{JL}
 H. Jacquet and R. P. Langlands, \emph{Automorphic Forms on
 $\mathrm{GL}(2)$}, Lecture Notes in Math., vol.~114, Springer,
@@ -1398,6 +1425,10 @@ Berlin, 1970.
 N. M. Katz, Serre--Tate local moduli, in \emph{Surfaces
 alg\'ebriques}, Lecture Notes in Math., vol.~868, Springer,
 Berlin, 1981, 138--202.
+
+\bibitem{Keating}
+K. Keating, Lifting endomorphisms of formal $A$-modules,
+Compositio Math. \textbf{67} (1988), 211--239.
 
 \bibitem{KS}
 H. H. Kim and P. Sarnak, Refined estimates towards the Ramanujan
@@ -1453,7 +1484,8 @@ Pure Math., vol.~20, Amer. Math. Soc., Providence, RI, 1971,
 
 \bibitem{Xue}
 J. Xue, Superspecial reduction of abelian surfaces with
-quaternion multiplication, preprint, arXiv:2612.05851 (2026).
+quaternion multiplication, preprint,
+\href{https://hexagonmath.org/pdf/2612.05851v1}{Hexagon:2612.05851v1} (2026).
 
 \end{thebibliography}
 \end{document}
