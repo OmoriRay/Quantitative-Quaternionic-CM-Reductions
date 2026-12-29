@@ -14,6 +14,7 @@
 \renewcommand{\thetheorem}{\Alph{theorem}}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \numberwithin{equation}{section}
@@ -45,22 +46,29 @@
 \DeclareMathOperator{\Res}{Res}
 \title[Prescribed CM reductions for QM surfaces]{Quantitative Prescribed CM Reductions for Quaternionic Abelian Surfaces}
 \author{omoriray}
-\date{December 29, 2026 (v1.0.0)}
+\date{December 29, 2026 (v2.0.0)}
 \subjclass[2020]{Primary 11G18; Secondary 11G15, 11G10, 11R52}
 \keywords{Quaternionic multiplication, complex multiplication, Shimura curves,
 supersingular reduction, local intersections}
 \begin{document}
 \begin{abstract}
-Fix an indefinite quaternion division algebra over the rationals and
-an imaginary quadratic subfield. For a quaternionic abelian surface
-without extra geometric endomorphisms over any number field, we obtain
-at least a constant times $\log x/\log\log x$ rational primes up to $x$
-where the prescribed field acts on a geometric reduction and commutes
-with the quaternionic action. The same bound holds for places ordered
-by norm. We compare a single pole with packets of CM points of varying
-conductor. A marked intersection calculation controls exceptions, and
-a count in rank four controls the total remaining contact. Separately
-we give estimates for individual truncated packet means.
+Fix a quaternionic abelian surface over a number field with no extra
+geometric endomorphisms, and an imaginary quadratic subfield of the
+quaternion algebra. For all but $o(Y)$ conductors $f\in[Y,2Y]$ prime
+to the quaternion discriminant we find pairwise distinct good places
+where the order of conductor $f$ embeds optimally in the geometric
+centralizer. The underlying primes satisfy
+\[
+ Y\sqrt{\log Y}<p_f\le\exp(C h_f\log(2f)),
+\]
+where $h_f$ is the ring class number. This gives $\gg\log x/\log\log x$
+primes up to $x$. The matching uses a height comparison and the growth
+of the first minimum of equivariant Hom lattices. Independently, for
+admissible squarefree conductors we bound the individual truncated
+mean of local contact at every rational prime by
+\[
+ M_p^{\rm tr}(f)\ll_\eps (\log p)/p+f^{-1/2+\eps}\log(2f).
+\]
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -93,15 +101,42 @@ $\widetilde\pi(x)$ for the number of rational primes $p\le x$ under
 at least one such place, and $\pi_F(x)$ for the number of such
 places of absolute norm at most $x$.
 
-\begin{theorem}\label{A}
-For all sufficiently large $x$,
+Write $\OO_f=\Z+f\OO_K$, $h_f=|\Pic(\OO_f)|$, and
+$R_w=\End_{\OO_B}(A_{\overline{k(w)}})$ at a good place $w$ of
+the original field $F$. Put
 \[
- \min(\widetilde\pi(x),\pi_F(x))\gg_{A,B,K,F}
-               \frac{\log x}{\log\log x}.
+ \mathcal D_Y=\{f\in\Z\cap[Y,2Y]:(f,D)=1\},\qquad
+ Z=Y\sqrt{\log Y}.
 \]
+
+\begin{theorem}\label{A}
+\textup{(Exact Integral CM Order Matching)}
+There is a constant $C$ depending only on the fixed data such that
+for all sufficiently large $Y$ one can assign to all but $o(Y)$
+members $f$ of $\mathcal D_Y$ pairwise distinct good places $w_f$
+of $F$ and embeddings $\iota_f:K\hookrightarrow R_{w_f}\otimes\Q$
+with
+\[
+ Z<p_f\le\exp(C h_f\log(2f)),\qquad
+ \iota_f(K)\cap R_{w_f}=\iota_f(\OO_f),
+\]
+where $p_f$ lies below $w_f$. Any $Z$ with $Z/Y\to\infty$ and
+$Z=o(Y\log Y)$ works.
 \end{theorem}
 
-At $p\nmid D$ a supersingular centralizer has discriminant $pD$,
+Each rational prime recurs at most $[F:\Q]$ times. In the ordinary
+case $R_{w_f}=\iota_f(\OO_f)$. In the supersingular case the
+embedding is optimal inside a definite quaternion order.
+
+\begin{corollary}\label{count}
+For all sufficiently large $x$,
+\[
+ \min\{\widetilde\pi(x),\pi_F(x)\}\gg_{A,B,K,F}
+               \frac{\log x}{\log\log x}.
+\]
+\end{corollary}
+
+At $p\nmid D$ the rational supersingular centralizer has discriminant $pD$,
 so it contains $K$ precisely when $p$ does not split in $K$.
 The ordinary contributions occur at split primes. We count the union
 and make no separate lower bound for either part. Xue
@@ -115,17 +150,23 @@ For an approach on Shimura curves using Hecke correspondences
 and CM cycles see also Chen \cite{Chen2}.
 Our result allows arbitrary $F$ and a fixed embeddable $K$.
 For the elliptic prescribed-field problem see Wang \cite{Wang}.
-We use neither a quantitative Elkies-type upper bound for
-supersingular primes nor Gaudron's estimates for linear forms in
-logarithms. Theorem~\ref{A} uses no part of Theorem~\ref{C}.
+David, Fu and Wang \cite[Proposition~3.10]{DFW} count vectors
+in the rank-four Hom lattice of two supersingular elliptic curves
+at depth zero. We use QM-equivariant Hom lattices and control
+sublattices at varying depth through the factor $p^{2r+d}$ in
+both volumes and mixed minors. We include the discriminant primes
+via uniformization. For matching, uniform growth of the first
+minimum makes the contribution of each large prime negligible
+even after truncation at a multiple of $\log Y$.
+Theorem~\ref{A} uses no part of Theorem~\ref{C}.
 
 \subsection{Local quantities}
 On the compact coarse Shimura curve $X=X^B$ let $x_0$ denote the
-point of $A$. Enlarge $F$ if necessary. Choose a function $G$ over
-$F$ with pole divisor $m x_0$ by Riemann--Roch ($m\ge 2g(X)+1$).
-For $\OO_f=\Z+f\OO_K$, denote by $P_f$ the geometric CM points with
+point of $A$. Over a fixed finite extension of $F$ choose a function
+$G$ with pole divisor $m x_0$ by Riemann--Roch ($m\ge 2g(X)+1$).
+Denote by $P_f$ the geometric CM points with
 commuting order exactly $\OO_f$, including all local orientations.
-Let $h_f=|\Pic(\OO_f)|$. We take $(f,D)=1$. Use the chordal metric
+We take $(f,D)=1$. Use the chordal metric
 $\delta_p([a:b],[c:d])=|ad-bc|_p/(\|(a,b)\|\|(c,d)\|)$
 with maximum norms, $v_p(p)=1$. For a fixed embedding into $\C_p$ set
 \begin{align*}
@@ -149,6 +190,9 @@ out the pole and the smooth charts below. Put
 \]
 Take $L$ sufficiently large in terms of $S$. We call these conductors
 admissible, also without specifying a dyadic interval.
+Implicit constants in Theorems~\ref{B} and~\ref{C} may also depend
+on this fixed cutoff $L$, while $C$ in Theorem~\ref{A} remains
+independent of $L$.
 
 \begin{theorem}\label{B}
 A direction is the embedded quadratic subfield of the marked
@@ -180,27 +224,26 @@ The estimates also hold for the full truncated means.
 \end{theorem}
 
 \begin{theorem}\label{C}
-For admissible $f$ and $p\notin S$, $p\nmid f$,
+For every $\eps>0$, every admissible $f$ and every rational prime $p$,
 \[
  M_p^{\rm tr}(f)\ll_\eps \frac{\log p}{p}
                   +f^{-1/2+\eps}\log(2f).
 \]
-For every admissible $f$ and each $p\mid D$, we have $M_p^{\rm tr}(f)\ll_p 1$.
-The same bounds hold for individual ring class packets.
+The same estimate holds for each individual ring class packet.
 \end{theorem}
 
-The proof of Theorem~\ref{A} uses the upper as well as the lower
-height comparison of Section~2. The upper bound limits how large
-a prime in a packet can be. Before applying the lower bound we
-remove whole conductors using Sections~3 and~4, since one very
-close point could account for a large fraction of a height.
-Section~5 counts the remaining contacts by volume. Section~6
-uses qualitative density zero only to sum the first term of
-the moving estimate in part (4). Section~7 replaces the volume
-argument by a matrix coefficient estimate at varying level.
+The upper height bound in Section~2 limits the primes attached to
+each conductor. Sections~3 and~4 separate exceptional contacts,
+and Section~5 counts the truncated ones. In Section~6 we approximate
+general conductors by finitely many families, then apply Hall's
+theorem to their union. Section~7 uses a matrix coefficient estimate
+at varying level to prove Theorem~\ref{C}.
 
 \section{Moduli, packets and heights}
 \subsection{Conventions for the PEL problem}
+By maximality the geometric order $\End_{\overline F}(A)$ containing
+$\OO_B$ in $B$ is exactly $\OO_B$. In particular conjugating the
+action over $F$ changes its labeling by a ring automorphism.
 We spell out the classical false elliptic curve uniformization we use
 \cite{Voi,BC,KR}. On $V=B$ take the left regular action and lattice
 $\OO_B$. Choose $\mu\in\OO_B$ with $\mu^2=-D$.
@@ -235,9 +278,12 @@ commutes with $B$ and hence acts on the right. The form above
 then gives the required principal polarization by the Riemann
 relations. The Lie polynomial of $b\in\OO_B$ is
 $X^2-\Tr(b)X+\N(b)$. We fix the principal polarization inducing $*$.
-It is unique for the action in characteristic zero: the ratio of two
-such polarizations is positive symmetric in the commuting algebra
-$\Q$ or an imaginary quadratic field, hence scalar and of degree one.
+More generally, for a pair consisting of a false elliptic curve
+and its action over any base with $D$ invertible, the unique
+principal polarization inducing $*$ on geometric fibers is
+canonical and compatible with base change \cite[Section~1]{Buz}.
+Thus we may work with pairs, restoring this polarization whenever
+the labeling of the action changes.
 
 Take $U=\ker(\widehat{\OO}_B^\times\to(\OO_B/N\OO_B)^\times)$,
 $N$ a prime at least five outside $D$, allowing all similitude
@@ -245,8 +291,14 @@ components. This is neat: at $N$ all eigenvalues are $1$ modulo
 $N$ in the integral closure, and no nontrivial root of unity has
 that property. The corresponding fine cover $C\to X$ carries the
 universal polarized surface. At $p=N$ use a second such prime.
-We use the PEL integral model theorem in the following form
-\cite[Section~2]{Buz}. Off $DN$ the fine curve is proper smooth, and its marked completion
+First apply \cite[Section~2]{Buz} at $V_1(N)$, whose reduction
+modulo $N$ has bottom row $(0,1)$, so that
+$\det(V_1(N))=\widehat\Z^\times$. This gives the proper smooth
+fine model away from $DN$. Adjoining compatible full principal
+level structures is a finite etale refinement there, since
+$N$-torsion is finite etale. This allows all determinant components
+without imposing the determinant hypothesis on $U$.
+The resulting marked completion
 classifies deformations of the polarized action with the fixed
 special identification. By Serre--Tate \cite{ST}, the matrix units
 of $\OO_{B,p}$ reduce this to a one-dimensional height-two
@@ -288,26 +340,46 @@ In particular $|P_f|\asymp h_f$; CM reciprocity \cite{Shi}
 identifies the ring class orbits over $K$. The full set is Galois
 stable also directly by its endomorphism description.
 
+For every $f$ put $u_f=[\OO_K^\times:\OO_f^\times]$ and
+$\chi=(d_K/\cdot)$. Extension to $\OO_K$ in the idele description
+is surjective on class groups. Its kernel is the quotient of
+$\widehat{\OO}_K^\times/\widehat{\OO}_f^\times$ by the image of
+$\OO_K^\times$. This image has order $u_f$ since its kernel on
+units is $\OO_f^\times$. At $\ell^e\Vert f$
+the local index is the ratio of the numbers of units of
+$\OO_K/\ell^e\OO_K$ and $\Z/\ell^e\Z$. Modulo $\ell$ these counts
+are $(\ell-1)(\ell-\chi(\ell))$ and $\ell-1$ by the three splitting
+types, with respective lift factors $\ell^{2(e-1)}$ and $\ell^{e-1}$.
+This proves, without squarefreeness,
+\begin{equation}\label{class}
+ h_f=h_K u_f^{-1} f\prod_{\ell\mid f}(1-\chi(\ell)/\ell).
+\end{equation}
+If $\sigma_{-1}(f)\le L$, the product is at most $L$ and at least
+$\prod_\ell(1-\ell^{-2})/L$, by comparison with
+$\prod_{\ell\mid f}(1+\ell^{-1})$.
+
 For squarefree $f$ prime to $Dd_K$, every point has a unique parent
 of conductor one obtained by extending the local lattices to their
 maximal-order spans. Conversely at each $\ell\mid f$ choose an
 index-$\ell$ sublattice of that span whose line is not stable under
-$\OO_{K,\ell}$. There are $\ell-\chi(\ell)$ choices, with
-$\chi=(d_K/\cdot)$, since $1+\chi(\ell)$ lines are stable.
+$\OO_{K,\ell}$. There are $\ell-\chi(\ell)$ choices since
+$1+\chi(\ell)$ lines are stable.
 In surface language one takes the two Morita copies, so the
 isogeny has degree $\ell^2$ and multiplier $\ell$. Reversing it
 uses the dual and does not change the underlying projective
 neighbor. The choices over a fixed parent give every descendant
-with multiplicity
-$u_f=[\OO_K^\times:\OO_f^\times]$:
-the parent automorphisms act on the tuples of lines and the
-stabilizer is the unit group of their multiplier order. Thus
-\begin{equation}\label{class}
- h_f=h_K u_f^{-1} f\prod_{\ell\mid f}(1-\chi(\ell)/\ell).
-\end{equation}
-For bounded $\sigma_{-1}$ the product is bounded above by $L$
-and below by $\prod_\ell(1-\ell^{-2})/L$. This also proves that
-a single packet has a fixed positive proportion of $P_f$.
+with multiplicity $u_f$, since the parent automorphisms act on
+the tuples of lines with stabilizer $\OO_f^\times$.
+
+More generally write $f=ab$, $(a,b)=1$, with $b$ squarefree
+and prime to $Dd_K$. Extending at primes of $b$ alone gives a
+parent in $P_a$, and the same construction with multiplier $b$
+recovers the point. Alternatively, extending at primes of $a$
+gives a parent in $P_b$. Indeed, for $\ell^e\Vert a$ the inclusion
+$\Z_\ell+\ell^e\OO_{K,\ell}\subset\OO_{K,\ell}$ has elementary
+divisors $(1,\ell^e)$. Reversing by duality thus realizes every
+point of $P_{ab}$ on the cyclic Morita Hecke correspondence of
+multiplier $a$ from $P_b$, even when $a$ has repeated factors.
 
 \subsection{The single-pole height}
 As a module under the commuting order the complex period lattice
@@ -572,9 +644,14 @@ and account for the Weierstrass degree, leaving a unit; specialize
 after factoring. This applies to coarse completions from the
 finite level quotient, or directly to the analytic quotient disc.
 The group sizes are bounded by a fixed level group using our two
-levels. At a moving good prime outside $S$, the automorphisms
-at the center modulo signs are trivial, by spreading out the
-nonelliptic point $x_0$. Its section is unramified and in that
+levels. Since $\operatorname{rad}(6D)\mid\prod_{\ell\in S}\ell$,
+outside $S$ any extra $\OO_B$-automorphism generates (with signs)
+$\mu_4$ or $\mu_6$ by the quadratic norm polynomial, and the
+corresponding quadratic algebra is unramified at $p$, so the
+canonical lift above gives one of finitely many characteristic-zero
+elliptic points. The non-CM section $x_0$ meets these sections
+only at finitely many primes, included in $S$. Hence outside $S$
+its stabilizer modulo signs is trivial, its section is unramified and in that
 disc $\lambda_p=m v_p(t-t_0)\log p$, vanishing elsewhere.
 Indeed locally $1/G$ is the $m$-th power of a parameter times
 a unit after excluding finitely many primes.
@@ -596,7 +673,8 @@ value to infinity. A comparison using only one branch of a
 multiple fiber would be invalid.
 
 \subsection{Moving conductor primes}
-Let $p\mid f$ be outside $S$. In a split ordinary disc the
+Let $p\Vert f$ be outside $S$, with no squarefreeness assumption
+away from $p$. In a split ordinary disc the
 Serre--Tate parameter $q_{\rm ST}$ satisfies
 $q_{\rm ST}^{a-b}=1$ for a liftable pair $(a,b)$ on the two slope
 lines, by functoriality of extensions. The liftable integral
@@ -642,8 +720,9 @@ $m\log p$ as in \eqref{NT} proves part (3) of Theorem~\ref{B}.
 Fix $p\mid D$. Write $I$ for the definite quaternion algebra of
 discriminant $D/p$, identified with $B$ away from $p,\infty$ and
 with matrices at $p$. Write $U^p$ for the maximal compact from
-$\OO_B$ away from $p$. We use the Cerednik--Drinfeld theorem
-\cite{BC,KR} over $\C_p$, in the form
+$\OO_B$ away from $p$. We use the equivariant Cerednik--Drinfeld
+uniformization of Boutot--Carayol \cite[III, Theorem~5.2]{BC},
+including at $p=2$, over $\C_p$ in the form
 \[
  I^\times\backslash
  \big((\PP^1(\C_p)\setminus\PP^1(\Q_p))\times\Z
@@ -654,7 +733,13 @@ are fractional linear, translation by $v_p\N$ (choosing the sign
 of the height coordinate), and left multiplication. Away from $p$
 the commuting algebra is $B^{\rm op}$ acting by right multiplication;
 we identify $B$ with it by $b\mapsto\bar b$, so the group action
-of Section~2 uses $\bar b/\N(b)=b^{-1}$ on the right. We need the
+of Section~2 uses $\bar b/\N(b)=b^{-1}$ on the right.
+Under quaternion conjugation the away component corresponds to
+the involutive group automorphism
+$\gamma\mapsto\bar\gamma^{-1}=\gamma/\N(\gamma)$
+that preserves the projective action, reverses $v_p\N$ and preserves
+its kernel, giving the stated actions after reindexing and choosing
+the height sign. We need the
 theorem with varying level away from $p$ and its equivariance for
 the right action there. In particular an away Hecke neighbor
 changes only the last coordinate. Heights may all be taken zero:
@@ -663,8 +748,19 @@ theorem. Between such representatives the transporter has norm
 a $p$-unit. At fixed last coordinate the resulting projective
 group acts properly discontinuously with finite stabilizers.
 
-We justify the CM dictionary here, including optimality. Lift a
-CM point to the tower with full marking away from $p$. In the
+\begin{lemma}\label{dictionary}
+For a CM representative $(z,0,g)$ of conductor $f$, the line $z$
+determines a unique rational quadratic subfield $\iota K\subset I$
+fixing it. For every $\ell\ne p$ one has
+\[
+ \iota K_\ell\cap g_\ell\OO_{B,\ell}g_\ell^{-1}=\iota\OO_{f,\ell}.
+\]
+\end{lemma}
+\begin{proof}
+We use Kudla--Rapoport \cite[(8.5), (8.10)--(8.13)]{KR}, who
+assume $p\ne 2$, only for the conventions on markings and changes
+of quasi-isogeny.
+Lift a CM point to the tower with full marking away from $p$. In the
 complex description its stabilizer for right translation away
 from $p$ consists of the conjugates by the marking of
 \[
@@ -703,6 +799,7 @@ algebra, and centralization descends to $\Q$. In particular
 This proves the dictionary without a restriction on ramification
 of $K_p$. In one chart, equality of the rational subfields forces
 equality of the conductors prime to $p$.
+\end{proof}
 
 Take small closed balls in the half-plane above the pole, with
 height zero and fixed last coordinate $g$. We may use finitely
@@ -784,7 +881,8 @@ needed for counting.
 
 \section{Counting a batch in rank four}
 \subsection{The Hom lattice and its quadratic form}
-Suppose first that $p\nmid Df$ and the target special point $Q$
+Start with admissible $f$. Suppose first that $p\nmid Df$
+and the target special point $Q$
 is supersingular. Work one conductor-one parent at a time.
 A descendant in the marked disc gives, by reduction of the
 outgoing isogeny and a special identification, an element
@@ -836,6 +934,36 @@ matrix order is self-dual and the division order has trace dual
 the inverse radical, of index $p^2$ over the order at $p$
 (and likewise at each divisor of $D$). This explains why no
 power of the parent conductor or of a connecting degree occurs.
+
+\begin{lemma}\label{escape}
+Fix a finite set of geometric CM parents and a bound $M$.
+Outside finitely many primes no reduction of a parent admits
+a nonzero equivariant map of multiplier at most $M$ to a reduction
+of $x_0$. In particular the first minimum of the supersingular
+Hom lattice tends uniformly to infinity as $p\to\infty$.
+\end{lemma}
+\begin{proof}
+Take $p>M$ of good reduction for all the pairs, after a common
+finite extension. For a map $u$ of multiplier $n\le M$,
+$u^\dagger u=[n]$, so its kernel is an $\OO_B$-stable subgroup of
+$P[n]$ of order $n^2$, maximal isotropic for the Weil pairing
+since the target principal polarization pulls back to $n$ times
+the source polarization. Finite etaleness lifts the subgroup,
+its stability and isotropy to the chosen characteristic-zero
+parent over a strictly henselian base. The quotient carries the
+descended principal polarization by the maximal isotropic
+criterion. It induces $*$ by equivariance and pullback, hence
+agrees with the canonical polarization of the quotient pair
+by \cite[Section~1]{Buz}. Its special pair is the target.
+
+There are only finitely many such geometric subgroups for
+$n\le M$. The resulting quotients are CM by rational isogeny
+transport and so differ from $x_0$. After defining them over one
+number field, their sections can coincide with $x_0$ only above
+finitely many primes by separatedness. This works for all choices
+of places and markings. Since squared length is $2q(u)$, it
+proves the assertion about minima.
+\end{proof}
 
 \subsection{Deep contacts at good primes}
 Let $R_p$ now be the source division order at $p$ and
@@ -958,12 +1086,15 @@ For successive minima $\lambda_1\le\cdots\le\lambda_4$ we have
 $\lambda_1\gg1$ by integrality,
 $\lambda_1\lambda_2\lambda_3\gg p^{r+d/2}$ by
 \eqref{minors} and Hadamard, and
-$\prod_i\lambda_i\gg p^{2r+d}$ by volume. The number of vectors
-of length $\ll\sqrt Y$ is
+$\prod_i\lambda_i\gg p^{2r+d}$ by volume. The number $N_r(Y)$
+of vectors of length $\ll\sqrt Y$ satisfies
 \begin{equation}\label{ball}
- \ll\prod_i(1+\sqrt Y/\lambda_i)
- \ll Y+Y^{3/2}p^{-r-d/2}+Y^2p^{-2r-d}
- \ll Y+Y^2p^{-2r-d}.
+ \begin{split}
+ N_r(Y)&\ll\prod_i(1+\sqrt Y/\lambda_i)\\
+ &\ll 1+\sqrt Y+\frac{Y}{\lambda_1\lambda_2}
+           +Y^{3/2}p^{-r-d/2}+Y^2p^{-2r-d}\\
+ &\ll Y+Y^2p^{-2r-d}.
+ \end{split}
 \end{equation}
 For the first inequality take the span of the vectors counted,
 of dimension $j$. In it the first $j$ minima are unchanged.
@@ -1022,11 +1153,50 @@ Here the depth shifts are those in \eqref{stabilizer} and
 have at most one point each. Positivity transfers these bounds
 to all surviving means. This finishes Theorem~\ref{B}.
 
-\section{From heights to primes}
+\subsection{Uniformity above the cutoff}
+At each place $v$ of a fixed field defining the data choose an
+embedding into the completed algebraic closure. With
+$\lambda_v(x)=\log^+|G(x)|_v$, set
+\[
+ H_v(f)=\frac{\sum_{x\in P_f}\lambda_v(x)}{|P_f|},\qquad
+ H_v^T(f)=\frac{\sum_{x\in P_f}\min\{\lambda_v(x),T\log(2f)\}}{|P_f|}.
+\]
+For fixed $L$ let $\mathcal B_Y(L)$ consist of $f=ab\in\mathcal D_Y$
+with $a\le L$, $(a,b)=1$, $b$ squarefree, $(b,s)=1$ and
+$\sigma_{-1}(b)\le L$. Here $s=\prod_{\ell\in S}\ell$.
+By \eqref{class}, $|P_f|\asymp_L Y$ on this union.
+
+\begin{lemma}\label{uniform}
+For fixed $L,T$ and $Z/Y\to\infty$ we have
+\[
+ \sup_{p>Z,\ v\mid p}\ \sum_{f\in\mathcal B_Y(L)}H_v^T(f)
+       =o_L(\log Y).
+\]
+For $p\notin S$, $p>L$, the bound \eqref{batch} holds on this
+union with $p\nmid f$ and constants depending on $L$.
+\end{lemma}
+\begin{proof}
+Choose one factorization per conductor. In Section~5 use the
+finitely many parents in $\bigcup_{a\le L,(a,D)=1}P_a$ and count
+maps of multiplier $b$ by the first partial descent. For a fixed
+parent this multiplier determines $f$, the kernel injection is
+unchanged, and $b\le 2Y$. The local arguments apply since
+$p\nmid ab$ in the sum under consideration. This proves the
+batch assertion by the same layers. For $p>Z$ we have $p>2Y$
+eventually. In the supersingular case even the number of contacts
+of positive depth is $o_L(Y)$ per parent. Indeed at $r=0,d=1$
+the middle bound of \eqref{ball} divided by $Y$ is
+\[
+ \ll Y^{-1/2}+(\lambda_1\lambda_2)^{-1}+\sqrt{Y/p}+Y/p=o_L(1)
+\]
+uniformly by Lemma~\ref{escape}. The ordinary case has at most
+one canonical lift. Multiplying by the cap and dividing by the
+minimum packet size proves the claim.
+\end{proof}
+
+\section{From heights to matching}
 \subsection{The complex places}
-Use the hyperbolic metric upstairs and probability area on the
-compact quotient. We first record a separation fact at a fixed
-complex embedding. In a small chart above $x_0$, two CM points
+Fix a complex embedding. In a small chart above $x_0$, two CM points
 of different conductors in $[Y,2Y]$ have distance $\gg Y^{-2}$.
 Indeed take lifts to a compact part of the upper half-plane;
 the generators $f_i\omega_K$ in the corresponding embeddings
@@ -1042,56 +1212,43 @@ by a bounded term near the pole, deletion of at most one
 conductor per embedding leaves all values $\le T\log(2f)$ for
 a sufficiently large fixed $T$ and large $Y$.
 
-We claim that the capped complex mean is $O(1)$ uniformly on
-admissible conductors. Let $\mathcal T_f$ be the unnormalized
-Hecke sum on all projective neighbors at the primes of $f$,
-of degree $\sigma_1(f)=f\sigma_{-1}(f)$. For a nonnegative
-function, summing these operators at the finitely many parents
-overcounts the required sum by Section~2. On the orthogonal
-complement of constants we have
-\begin{equation}\label{maass}
- \|\mathcal T_f\|_{2\to2}\le
- 2^{\nu(f)}f^{1/2+7/64},
-\end{equation}
-where $\nu(f)$ counts distinct prime divisors. Indeed the
-compact quotient has discrete spectrum. The one-dimensional
-automorphic constituents factor through the norm and give just
-constants at maximal level, since the narrow class group is
-trivial. Jacquet--Langlands \cite{JL} takes the others to
-cuspidal representations of $\GL_2/\Q$ with the same unramified
-parameters. Each local sum has eigenvalue
-$\sqrt\ell(\alpha_\ell+\alpha_\ell^{-1})$ in unitary
-normalization, and Kim--Sarnak \cite{KS} bounds the absolute
-values of both parameters by $\ell^{7/64}$. Multiplicativity
-and simultaneous diagonalization give \eqref{maass}.
-The Laplacian commutes with these sums. Sobolev embedding in
-real dimension two, applied in a finite smooth cover, thus
-gives for smooth $\phi$ and any parent $w$
-\[
- \left|\mathcal T_f\phi(w)-\sigma_1(f)\int\phi\right|
- \ll 2^{\nu(f)} f^{1/2+7/64}\|(1+\Delta)\phi\|_2 ,
-\]
-where $\Delta$ is nonnegative. The cover is used only for the
-Sobolev inequality on the fixed orbifold.
+We need an aggregate estimate on $\mathcal B_Y(L)$. Fix a parent
+of conductor $a$ with lift $w\in\HH$ and a lift $s_0$ of the pole.
+Every descendant under consideration in a small ball of radius
+$\rho$ about $s_0$ has a representative $z=u w$ there with
+$u\in\OO_B$, $\N(u)=b$. Indeed the integral local right ideals
+specified by the Hecke cosets have norm $b$. Their global right
+ideal is principal by the indefinite ideal class theorem
+\cite{Voi}, and a unit adjusts the sign of its generator.
+In the adelic quotient passing back to the identity finite
+component applies the inverse generator at infinity, represented
+projectively by its integral conjugate. Left multiplication by
+norm-one units places the image in the chosen chart. Each matrix
+gives only one image and its norm fixes $b$.
 
-For integers $j$ sufficiently large, $\log^+|G|\ge j$ lies in a
-ball of radius $C e^{-j/m}$. A smooth majorant of its indicator
-with values in $[0,1]$ supported in twice that ball has integral
-$O(e^{-2j/m})$ and displayed Sobolev norm $O(e^{j/m})$, by
-rescaling a fixed bump. Dividing by $|P_f|\gg f$ bounds the
-packet proportion by
+Write $u=\left(\begin{smallmatrix}A&B'\\ C'&D'\end{smallmatrix}\right)$
+in the real splitting. The real-linear map
 \[
- \ll_\eps e^{-2j/m}
-       +f^{-1/2+7/64+\eps}e^{j/m},
+ u\longmapsto (C'w+D',\ Aw+B'-s_0(C'w+D'))\in\C^2
 \]
-using $2^{\nu(f)}\ll_\eps f^\eps$ by separating small primes.
-Sum up to $J=\lfloor(m/10)\log f\rfloor$ and bound the rest by
-$O_T(\log(2f))$ times the proportion at $J$. Both contributions
-are bounded, say with $\eps=1/20$. This proves the claim.
-After the deletion above the uncapped means therefore cost
-$O(Y)$ in total. In particular no lower bound for the distance
-of a single CM point from a transcendental uniformizing
-parameter of $x_0$ is assumed.
+is invertible since $w$ is nonreal. The first component has
+squared modulus $b\,\Im w/\Im z\ll Y$ and the second has
+modulus $\ll\sqrt Y\rho$. The image of $\OO_B$ is a fixed
+rank-four lattice. Enlarging this box by a bounded fundamental
+cell and comparing volumes gives
+\[
+ \#\{u\}\ll (1+\sqrt Y)^2(1+\sqrt Y\rho)^2
+       \ll Y+Y^2\rho^2 .
+\]
+For all sufficiently large integers $j$, the layer
+$\lambda_v\ge j$ requires $\rho\ll e^{-j/m}$. The initial
+bounded layers cost $O(Y)$ in the sum of means. Summing the
+rest and using $|P_f|\gg_L Y$ gives
+\[
+ \sum_{f\in\mathcal B_Y(L)} H_v^T(f)
+ \ll_L Y+\sum_{1\le j\le T\log(4Y)}(1+Ye^{-2j/m})\ll_L Y .
+\]
+After the indicated deletion this also controls the uncapped sum.
 
 \subsection{Underlying rational primes}
 Let $\mathcal P$ consist of the rational primes under a good
@@ -1175,7 +1332,7 @@ set from outside by unions of residue classes modulo increasing
 powers of $\ell$ in a stable lattice. Finite Chebotarev bounds
 the upper density by their measures, which decrease to zero.
 
-\subsection{Removing conductors and counting}
+\subsection{The height identity and exceptional conductors}
 We now prove Theorem~\ref{A}. Work over a fixed number field
 $E$ as above, enlarged to contain the curve data, and enlarge
 $S$ at the outset accordingly. For each place $v$ of $E$ use
@@ -1188,65 +1345,223 @@ $n_v=[E_v:\Q_v]/[E:\Q]$ (using the underlying rational place),
  =\sum_v n_v\frac1{|P_f|}\sum_{x\in P_f}\lambda_v(x).
 \end{equation}
 Indeed in a common normal extension all embeddings over $v$
-permute the full packet. In particular if a finite summand
-is positive then \eqref{transfer} and nonnegativity give
-$\log p\ll Y\log Y$ for $f\in\cF_Y$: the positive sum before
-division by $|P_f|$ is at least $(\log p)/[E_v:\Q_p]$.
-For this last assertion group the points in local Galois
-orbits. A value in an extension of ramification index $e$
-over $E_v$ has denominator dividing $e$ times the absolute
-ramification index of $E_v$, and its point orbit has size at
-least $e$ when using the field generated by the point.
-
-Choose a fixed $C_2$ large enough that all these primes lie
-below $X_Y=\exp(C_2Y\log Y)$. Outside $S$ a positive term
-requires coincidence of reductions with $x_0$, hence supplies
-a prescribed prime by specialization of the commuting action.
-Let $R$ count the distinct rational primes outside $S$ occurring
-in the batch. We have $R\le\widetilde\pi(X_Y)$, with descent to
-the original $F$ since the condition is geometric.
-
-Choose $T$ once, increasing the complex threshold if necessary.
-At each fixed finite place discard conductors having any value
-above $T\log(2f)$. This costs $O(1)$ conductors per place:
-in any one marked pole neighborhood two different conductors
-would violate \eqref{sharp} or \eqref{badsep} by the ultrametric
-inequality and \eqref{linear}, or violate canonical uniqueness.
-Coincident fields are excluded by saturation or the away
-dictionary. At a moving place treat only $p\nmid f$. The
-same argument costs at most one conductor there, uniformly
-by the formula with multiplier $m$ and \eqref{sharp}. The
-finitely many complex and fixed places together cost $O_L(1)$
-conductors, and the moving places cost at most $[E:\Q]R$.
-There is no assertion that a single bounded deletion works
-simultaneously at arbitrarily many moving primes.
-
-Write $|\cF_Y|\ge c_0Y$. If $R\ge c_0Y/(4[E:\Q])$ we are done
-at this scale. Otherwise at least $c_0Y/2$ conductors remain
-for large $Y$. Sum \eqref{global} over them. The left side
-is $\gg Y\log Y$ by \eqref{transfer}. On the right the
-archimedean and fixed places cost $O(Y)$ as proved above.
-The moving conductor primes cost $O(Y\log\log(3Y))$ by the
-individual bounds in part (3) of Theorem~\ref{B}, uniform in
-the embeddings. Moving ordinary places with $p\nmid f$ cost
-$O(R\log Y/Y)$ by canonical uniqueness. By \eqref{batch}
-the remaining contribution is
+permute the full packet. If $\lambda_v(x)>0$ at $v\mid p$, put
 \[
- \ll R\log Y+Y\sum_{p\in\mathcal R\cap\mathcal P}
-                                    \frac{\log p}{p},
+ e=e(E_v(G(x))/E_v)\le [E_v(x):E_v].
 \]
-where $\mathcal R$ is the set counted by $R$. By partial
-summation of \eqref{zero} the portion of the sum up to $Y$
-is $o(\log Y)$. Above $Y$ it is at most $R(\log Y)/Y$ by
-monotonicity. Absorbing the lower order terms gives $R\gg Y$
-also in this case.
+The valuation has denominator dividing $e\,e(E_v/\Q_p)$, and
+the local orbit of $x$ has at least $e$ points of the same
+contact. Thus $|P_f|H_v(f)\ge(\log p)/[E_v:\Q_p]$. By
+\eqref{global}, \eqref{transfer} and $|P_f|\asymp h_f$,
+\begin{equation}\label{ceiling}
+ H_v(f)>0\quad\Longrightarrow\quad
+ \log p\le C h_f\log(2f).
+\end{equation}
+Here $C$ is fixed for all $(f,D)=1$, independently of $L$.
 
-For every sufficiently large $x$ take
-$Y=\lfloor\log x/(2C_2\log\log x)\rfloor$, so $X_Y\le x$.
-This proves the rational-prime assertion. Each rational prime
-counted up to $x^{1/[F:\Q]}$ supplies a different original
-place of norm at most $x$, proving the other assertion. This
-concludes the proof independently of the next section.
+Choose $T$ large enough for the complex deletion and with $T>3m$.
+Call $f$ exceptional at $v$ if some $x\in P_f$ has
+$\lambda_v(x)>T\log(2f)$. Outside $S$, among $p\nmid f$ in
+$\mathcal D_Y$ there is at most one such conductor at each $v$.
+Indeed the two contacts in a common marked disc would give
+mutual depth times $\log p$ greater than $(T/m)\log(2Y)$,
+contradicting \eqref{sharp} for large $Y$. Equal directions
+are excluded by saturation, and the ordinary lift is unique.
+At a fixed prime in $S$ the analogous deletion for $p\nmid f$
+costs $O_S(1)$ conductors, increasing $T$ for the finitely many
+charts in \eqref{linear} and Section~4. This follows by applying
+the same comparison in each chart, using \eqref{badsep} and
+Lemma~\ref{dictionary} at $p\mid D$.
+
+\begin{lemma}\label{oneplace}
+For large $Y$, every $p>Z$ and every place $w\mid p$ of the
+original $F$ satisfy
+\[
+ \#\{f\in\mathcal D_Y:\ f\text{ is exceptional at some }v\mid w\}\le1.
+\]
+\end{lemma}
+\begin{proof}
+Fix an embedding of $F$ at $w$ and realize all the extensions
+$v$ inside the same $\C_p$ over it. This choice is harmless since
+local conjugation permutes $P_f$ and preserves valuations.
+The underlying surface and
+its good model are then the same. Write $i$ for one transported
+action. For every $v$ the action has the form
+$i_v=i\circ\alpha_v$, where
+$\alpha_v=i^{-1}\circ i_v\in\operatorname{Aut}(\OO_B)$
+by geometric maximality in Section~2.1. Relabel every pair in
+the $v$-disc by precomposition with $\alpha_v^{-1}$ and equip
+it with its canonical polarization for the new action
+\cite[Section~1]{Buz}. This is an isomorphism of marked deformation
+problems, with inverse obtained by the opposite relabeling.
+It preserves the commuting order since the image of the action
+is unchanged. Identifications of the special pair with the
+common center differ only by signs, which act trivially on
+deformations.
+
+In a common coordinate the images of all pole sections are
+therefore the same lift. A change of integral formal parameter
+preserves the valuation of differences, since the difference
+factors by the old difference with unit quotient. Before transport
+each $G$ in its own embedding measures exactly $m$ times that
+depth times $\log p$ by Section~3.4. Only this depth is compared,
+so $G$ need not descend to $F$. The preceding separation now
+applies in the common disc. It uses $p>2Y$ and optimality away
+from $p$, valid for every conductor including prime powers.
+\end{proof}
+
+\begin{lemma}\label{fixedtransfer}
+Fix $a$ prime to $D$ and a finite place $v$ above $S$ or above
+a divisor of $a$. Let $b$ be squarefree, $(b,as)=1$ and
+$\sigma_{-1}(b)\le L$. There are finitely many non-CM,
+nonelliptic centers $c$ with single-pole means $H_{c,v}$ such that
+\[
+ H_v(ab)\ll_{a,v}1+\frac{|P_b|}{|P_{ab}|}\sum_c H_{c,v}(b).
+\]
+Consequently for fixed $a,v$ the sum over such $ab\in[Y,2Y]$
+is $O_{a,v,L}(Y)$ after deleting $O_{a,v}(1)$ conductors.
+\end{lemma}
+\begin{proof}
+On the normalization of the multiplier-$a$ correspondence let
+$\pi_1,\pi_2$ be source and target, both finite. Take
+$c=\pi_1(t)$ for $t\in\pi_2^{-1}(x_0)$. Isogeny to $x_0$
+excludes CM, hence also extra automorphisms. Choose functions
+$G_c$ with pole divisor $m_c c$ over a finite extension and fix
+extensions of $v$. Define $H_{c,v}$ as for $G$, using $G_c$.
+Writing $e_i(t)$ for the ramification indices, put
+\[
+ C_a=\max_{t\in\pi_2^{-1}(x_0)}
+       \frac{m e_2(t)}{m_{\pi_1(t)} e_1(t)} .
+\]
+Near $t$ the logarithmic singularities in a uniformizer have
+coefficients $m e_2(t)$ and $m_c e_1(t)$. Compactness away from
+these neighborhoods gives on the correspondence
+\[
+ \lambda_v(\pi_2 y)\le O_{a,v}(1)+
+ C_a\sum_c\log^+|G_c(\pi_1 y)|_v .
+\]
+By the second partial descent choose one $y$ over each point of
+$P_{ab}$ with $\pi_1 y\in P_b$. Each source occurs at most
+$\deg\pi_1$ times. Summation and division by $|P_{ab}|$ give the
+displayed multiplicity bound, with packet ratio bounded by
+\eqref{class}. This comparison takes place in characteristic zero
+and allows $p\mid a$.
+
+Here $p\nmid b$. For each $c$, separation in its finitely many
+pole charts deletes $O_{a,v}(1)$ values of $b$ as above, with
+a cap chosen for those charts. The fixed-place argument of
+Section~5 then bounds the remaining sum of $H_{c,v}(b)$ by
+$O_{a,v,L}(Y/a)$ on the interval starting at $Y/a$. Indeed it
+uses only the fixed marked centers or half-plane charts and
+the size of $P_b$. This proves the assertion.
+\end{proof}
+
+\subsection{Finite approximation and Hall's theorem}
+Join $f\in\mathcal D_Y$ to a good place $w$ of $F$ whenever the
+two conditions in Theorem~\ref{A} hold for some embedding, with
+$C$ from \eqref{ceiling}. This graph is finite. For $p>Z$ every
+positive $H_v(f)$ gives such an edge to $w=v|_F$. The marked
+reduction agrees with that of the pole, so specialization embeds
+$\OO_f$ into $R_w$, independently of labeling as in
+Lemma~\ref{oneplace}. Saturation gives equality of the intersection
+away from $p$, and $\OO_{f,p}$ is already maximal. In the ordinary
+case the rational centralizer is the embedded field, so this gives
+equality of orders. In the supersingular case it gives optimality
+in the maximal definite order of discriminant $pD$.
+
+\begin{lemma}\label{approx}
+There is a function $\eta(L)\to0$ such that
+$|\mathcal D_Y\setminus\mathcal B_Y(L)|\le\eta(L)Y$.
+For fixed $L$, the maximum of $|U|-|N(U)|$ over all subsets
+$U\subseteq\mathcal B_Y(L)$ is $o_L(Y)$, where $N(U)$ is
+the set of neighboring places.
+\end{lemma}
+\begin{proof}
+Put in $a$ the full prime powers of $f$ at $S$ and all full
+powers of exponent at least two elsewhere. Then $b=f/a$ is
+squarefree and coprime to $as$. The possible $a$ lie in a set
+$\mathcal A$ with
+\[
+ \sum_{a\in\mathcal A}\frac1a
+ =\prod_{\ell\in S}(1-\ell^{-1})^{-1}
+   \prod_{\ell\notin S}\left(1+\frac1{\ell(\ell-1)}\right)<\infty ,
+\]
+taking all integers with these exponent restrictions. Multiples
+of $a>L$ cost at most $2Y\sum_{a\in\mathcal A,\ a>L}1/a$.
+Since $\sigma_{-1}(b)\le\sigma_{-1}(f)$, the first moment in
+Section~5 bounds the remaining loss by $2Y\zeta(2)/L$.
+
+Fix $L$ and choose one admissible decomposition per member of
+the union (here admissibility is required only of $b$).
+We first control the places below the cutoff. At infinity and at
+the fixed primes in $S$ or dividing $a$, delete $O_L(1)$ conductors
+in all by Section~6.1 and Lemma~\ref{fixedtransfer}. These places
+cost $O_L(Y)$ on the remaining families. At $p\notin S$ dividing
+$b$ the proof of Theorem~\ref{B}(3) applies unchanged, since the
+parent of conductor $ab/p$ has maximal order locally at $p$ and
+the step has multiplier $p$. This costs $O(Y\log\log(3Y))$
+in total, using the pointwise bounds before averaging.
+
+For $p\le Z$, $p\notin S$, $p\nmid f$, delete the exceptional
+conductors at each $v\mid p$. This costs $O(\pi(Z))=o(Y)$
+since $Z=o(Y\log Y)$. For the finitely many $p\le L$ the
+fixed-place layer argument with parents in $P_a$ and $p\nmid a$
+costs $O_L(Y)$ in total. For $p>L$ ordinary places cost at most
+$O_L(\pi(Z)\log Y/Y)$ by uniqueness. Summing the batch bound of
+Lemma~\ref{uniform} at the supersingular places gives
+\[
+ \ll_L \pi(Z)\log Y+
+ Y\sum_{\substack{p\le Z\\p\in\mathcal P}}\frac{\log p}{p}
+ =o_L(Y\log Y)
+\]
+by partial summation of \eqref{zero} and $\log Z\sim\log Y$.
+Here $\sum_{v\mid p}n_v=1$. The combined deletions below the
+cutoff and at infinity form a set $D_0$ of size $o_L(Y)$, and
+the remaining contribution there is $o_L(Y\log Y)$, also for
+every subset by positivity.
+
+Now take any deficient $U$ in the entire union, so
+$|N(U)|<|U|\le 2Y$. Delete from $U\setminus D_0$ the conductors
+exceptional above any $w\in N(U)$. By Lemma~\ref{oneplace} the
+remaining set $U'$ has size at least $|U|-|N(U)|-|D_0|$.
+Every positive term above $Z$ on $U'$ is capped without loss
+and lies over $N(U)$. For each such $w\mid p$,
+\[
+ \sum_{v\mid w}n_v=\frac{[F_w:\Q_p]}{[F:\Q]}\le1.
+\]
+Thus Lemma~\ref{uniform} bounds the total above $Z$ by
+$|N(U)|\,o_L(\log Y)=o_L(Y\log Y)$. Summing \eqref{global}
+over $U'$ and using \eqref{transfer} gives
+$c|U'|\log Y\le o_L(Y\log Y)$. All estimates are uniform in
+$U$, proving the deficiency bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{A}]
+For the whole graph write $d(Y)=\max_U(|U|-|N(U)|)$, including
+the empty set. This is the minimum number of unmatched conductors.
+Indeed every matching misses at least the deficiency of each
+subset, and adjoining $d(Y)$ universal right vertices gives
+Hall's condition. Removing these vertices from a matching covering
+the left side loses at most $d(Y)$ matches. Restricting any $U$
+to $\mathcal B_Y(L)$ loses at most $\eta(L)Y$ vertices and cannot
+increase its neighborhood. The edge constant is independent of
+$L$, so Lemma~\ref{approx} gives
+\[
+ 0\le\limsup_{Y\to\infty}d(Y)/Y\le\eta(L)\longrightarrow0
+ \qquad(L\to\infty).
+\]
+This proves the matching.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{count}]
+For one sufficiently large fixed $L$, $\cF_Y$ has size $\gg Y$
+and $h_f\ll_L Y$ there. Theorem~\ref{A} matches $\gg Y$ of
+these conductors. Both the primes and the norms of the places
+are at most $\exp(C'Y\log Y)$ for a fixed $C'$, since the
+residue degrees are at most $[F:\Q]$. The same bound on prime
+multiplicity gives $\gg Y$ distinct primes. Take
+$Y=\lfloor\log x/(2C'\log\log x)\rfloor$.
+\end{proof}
 
 \section{Individual truncated means}
 \subsection{A pointwise Hecke estimate}
@@ -1276,14 +1591,24 @@ stabilizer acts on the local cosets and orbit-stabilizer
 multiplies its weight by the index. In the division case
 with unramified $O$ the index for $r\ge1$ equals $p^{2r}$:
 the unit fractions of $R_p$ and $O$ are both $1-p^{-2}$
-and $O\cap p^rR_p=p^rO$. In the split matrix case it is
+and $O\cap p^rR_p=p^rO$. For ramified $K_p$ the intersection
+is still $p^rO$ by maximality, but the unit fraction of $O$
+is $1-p^{-1}$. Thus in the division case, also at $p=2$,
+\[
+ [R_p^\times:H_r]=
+ \frac{p^{4r}(1-p^{-2})}{p^{2r}(1-p^{-1})}
+ =(1+p^{-1})p^{2r}\quad(K_p\text{ ramified},\ r\ge1).
+\]
+In the split matrix case the index is
 $\asymp_p p^{2r}$ by the same count with unit fractions
 $(1-p^{-1})(1-p^{-2})$ and $1-p^{-2}$ or $1-p^{-1}$.
 Thus \eqref{mass} gives $\mathfrak m_r\gg p^{2r+1}$ at moving primes and
 $\mathfrak m_r\gg_p p^{2r}$ at discriminant primes.
 
-Use the sum $\mathcal T_f$ over all right cosets at the primes
-of $f$, acting by right translation. For any $b,c$ we have
+Use the sum $\mathcal T_f$ over all right cosets of type $(1,\ell)$
+at $\ell\mid f$, acting by right translation, of degree
+$\sigma_1(f)=f\sigma_{-1}(f)$. Let $\nu(f)$ count the distinct
+prime factors. For $p\nmid f$ and any $b,c$ we have
 \begin{equation}\label{entry}
  (\mathcal T_f\mathbf1_{[c]})([b])
  \ll \frac{\sigma_1(f)}{\mathfrak m_r}
@@ -1301,7 +1626,7 @@ surjectivity of the norm on maximal-order units away from $p$.
 Each character has absolute value one and squared norm
 $\mathfrak m_r$, giving the first term by orthogonal projection.
 
-The other constituents transfer by Jacquet--Langlands to
+The other constituents transfer by Jacquet--Langlands \cite{JL} to
 cuspidal forms of weight two. At $\ell\mid f$ they are spherical;
 Deligne's theorem \cite[Theorem~8.2]{Del} bounds the unnormalized eigenvalue
 by $2\sqrt\ell$, including on copies coming from lower level.
@@ -1319,8 +1644,13 @@ prime fix $P,Q,v$ as in Section~5 and put $J=\End^0_{\OO_B}(P)$.
 Choose $k_\ell$ so $v k_\ell$ is a local equivariant isomorphism
 on the integral modules. This gives an idele $k$, taking
 $k_\ell=1$ almost everywhere. At $p$ choose $v k_p=u_0$
-locally from a nonempty ball of depth $r+1$. For a map $u$ in
-the ball put $b=v^{-1}u\in J^\times$. Then
+locally from a nonempty ball of depth $r+1$ for unramified
+$K_p$. For ramified $K_p$ use depth $b_1+r$ and the at most
+two translates in Section~5.2. For the second target keep the
+away components and choose $v k_p=u_0 j$, again an integral
+local isomorphism since $j$ is a unit. In either case, for
+$u$ in the corresponding translate put $b=v^{-1}u\in J^\times$.
+Then
 \[
  (b^{-1}k)_p\in H_r,\qquad
  (b^{-1}k)_\ell=(k_\ell^{-1}b)^{-1}\quad(\ell\ne p).
@@ -1348,21 +1678,29 @@ bounded depths at these fixed primes can simply be charged
 to the bounded term. The finitely many parents, charts and
 choice of representatives cost bounded factors only.
 
-Dividing \eqref{entry} by $\gg f$ and using admissibility
-bounds the proportion at moving depth $r+1$ by
-\[
- \ll_\eps p^{-2r-1}+f^{-1/2+\eps}.
-\]
-At a discriminant prime the bound at depth $b_0+r$ is
-$\ll_{p,\eps}p^{-2r}+f^{-1/2+\eps}$. Sum with the weights of
-\eqref{batch}, now with $U=T\log(2f)$, or with the fixed-prime
-unit intervals there. The geometric series gives respectively
-$O((\log p)/p)$ and $O_p(1)$; the error costs at most
-$O_\eps(f^{-1/2+\eps}\log(2f))$ with the allowed fixed data.
-For the fixed bound take $\eps=1/4$. An ordinary target costs
-$O(\log(2f)/f)$ by uniqueness. Finally each ring class packet
-has size $\gg f$ and all summands are nonnegative. This proves
-all assertions of Theorem~\ref{C}.
+Divide \eqref{entry} by $|P_f|\gg f$ and use admissibility
+and $2^{\nu(f)}\ll_\eps f^\eps$ (separate the small primes).
+At moving depth $r+1$ the proportion is
+$\ll_\eps p^{-2r-1}+f^{-1/2+\eps}$. For each fixed $p\in S$
+it is $\ll_{p,\eps}p^{-2r}+f^{-1/2+\eps}$ at the relevant
+depth, namely $b_0+r$ at $p\mid D$, and $r+1$ or $b_1+r$
+at good supersingular charts according as $K_p$ is unramified
+or ramified. This includes the charts at $2$ and $3$ when
+they are good. At good ordinary charts uniqueness costs
+$O(\log(2f)/f)$ for the singular part.
+
+Sum with the weights of \eqref{batch}, with $U=T\log(2f)$,
+at moving primes. The geometric series contributes $O((\log p)/p)$
+and the error costs $O_\eps(f^{-1/2+\eps}\log(2f))$. At fixed
+primes use \eqref{linear} or its half-plane version, charging the
+bounded part and initial layers to $O_p(1)$. The remaining
+$O_p(1+\log(2f))$ unit layers give a bounded geometric sum and
+the same error up to fixed constants. Since $S$ is finite,
+$O_p(1)$ there is absorbed by a constant times $(\log p)/p$.
+Finally $p\mid f$ implies $p\notin S$, and Theorem~\ref{B}(3)
+bounds each term by $m(\log p)/(p-1)$. All these estimates
+pass to each ring class packet by positivity and its fixed
+positive proportion. This proves Theorem~\ref{C}.
 
 \subsection{Finite checks}
 The program \texttt{scripts/verify\_certificates.py}
@@ -1371,7 +1709,10 @@ orders, mixed minors, conductor corrections and a finite sieve
 with cutoff $12/11$. Exact series through degree $p$ test the
 obstruction, its propagation and changes of representative
 including linear terms at $p=2,3,5$, with both dyadic differents.
-It also perturbs the formulas to test rejection. These are
+Further tests compare class numbers with reduced forms, bound
+the conductor tail, enumerate ramified units, count real lattice
+boxes and layers, and test Hall deficiency with dummy vertices.
+The program also perturbs the formulas to test rejection. These are
 checks of normalizations and finite arithmetic only.
 
 \begin{thebibliography}{99}
@@ -1397,6 +1738,10 @@ parametrized by Shimura curves, arXiv:2612.35850 (2026).
 \bibitem{Del}
 P. Deligne, La conjecture de Weil. I,
 Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{43} (1974), 273--307.
+
+\bibitem{DFW}
+C. David, Y. Fu and T. Wang, Lower bound for primes of isogenous
+reduction of elliptic curves, arXiv:2612.09208 (2026).
 
 \bibitem{Dr}
 V. G. Drinfeld, Elliptic modules,
@@ -1429,13 +1774,6 @@ Berlin, 1981, 138--202.
 \bibitem{Keating}
 K. Keating, Lifting endomorphisms of formal $A$-modules,
 Compositio Math. \textbf{67} (1988), 211--239.
-
-\bibitem{KS}
-H. H. Kim and P. Sarnak, Refined estimates towards the Ramanujan
-and Selberg conjectures, Appendix~2 to H. H. Kim, Functoriality
-for the exterior square of $\mathrm{GL}_4$ and the symmetric
-fourth of $\mathrm{GL}_2$, J. Amer. Math. Soc. \textbf{16}
-(2003), 139--183.
 
 \bibitem{KR}
 S. S. Kudla and M. Rapoport, Height pairings on Shimura curves

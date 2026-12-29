@@ -1,7 +1,7 @@
 """Finite arithmetic certificates. Run with Python 3.11+ (standard library)."""
 from fractions import Fraction as Q
 from itertools import combinations, permutations, product
-from math import gcd, prod
+from math import gcd, isqrt, prod
 from time import perf_counter
 
 
@@ -123,7 +123,7 @@ def series_case(p, ramified, delta, fault):
         for _ in range(p):
             power = times(power, pi)
         den = add(pi, power, -1)
-        # Divide by pi-p^p using its quadratic conjugate and norm.
+        # Divide by pi-pi^p using its quadratic conjugate and norm.
         conj = (den[0]+b*den[2], 0, -den[2], 0)
         numerator = p if fault == "quotient" else p-p**p
         denominator = times(den, conj)[0]
@@ -296,12 +296,178 @@ def batch(fault=""):
         print(f"Batch Y={y}: retained fraction {Q(kept, y)} of Y")
 
 
+def reduced_forms(discriminant):
+    # Primitive positive forms, with one representative on each boundary.
+    count = 0
+    for a in range(1, isqrt(-discriminant//3)+1):
+        for b in range(-a, a+1):
+            c, rem = divmod(b*b-discriminant, 4*a)
+            if rem or c < a or gcd(a, b, c) != 1:
+                continue
+            if b < 0 and (abs(b) == a or a == c):
+                continue
+            count += 1
+    return count
+
+
+def prime_powers(n):
+    p = 2
+    while p*p <= n:
+        power = 1
+        while n % p == 0:
+            power *= p
+            n //= p
+        if power > 1:
+            yield p, power
+        p += 1
+    if n > 1:
+        yield n, n
+
+
+def class_numbers(fault=""):
+    for d in (-3, -4, -7, -8, -15, -20, -23):
+        h = reduced_forms(d)
+        for f in range(1, 49):
+            units = {-3: 3, -4: 2}.get(d, 1) if f > 1 else 1
+            expected = Q(h, 1 if fault == "units" else units)
+            for p, power in prime_powers(f):
+                if d % p == 0:
+                    chi = 0
+                elif p == 2:
+                    chi = 1 if d % 8 == 1 else -1
+                else:
+                    chi = 1 if pow(d, (p-1)//2, p) == 1 else -1
+                expected *= (p-chi)*(1 if fault == "powers" else power//p)
+            check(expected == reduced_forms(d*f*f),
+                  "units" if fault == "units" else "powers")
+    print("Ring class numbers: 336 primitive form counts, including repeated factors")
+
+
+def tails(fault=""):
+    s, limit = 6, 8192
+    # Independent parametrization a = t*u^2*v^3, t | s, v squarefree outside S.
+    possible = set()
+    for t in (1, 2, 3, 6):
+        for v in range(1, limit+1):
+            if t*v**3 > limit:
+                break
+            if gcd(v, s) != 1 or any(v % (i*i) == 0 for i in range(2, isqrt(v)+1)):
+                continue
+            for u in range(1, isqrt(limit//(t*v**3))+1):
+                possible.add(t*u*u*v**3)
+    parts = {}
+    for f in range(1, limit+1):
+        a = prod(q for p, q in prime_powers(f)
+                 if s % p == 0 or (q > p and fault != "split"))
+        b = f//a
+        check(a in possible and gcd(a*s, b) == 1 and
+              all(q == p for p, q in prime_powers(b)), "split")
+        parts[f] = a
+    check(set(parts.values()) == possible, "coverage")
+    # Sum_{u>x} 1/u^2 <= 2/x and sum_v v^(-3/2) <= 3.
+    # Thus the full reciprocal tail is <= 6*tau(s)/sqrt(L).
+    previous = sum(Q(1, a) for a in possible)
+    for root in (1, 2, 4, 8, 16, 32, 64):
+        cutoff = root*root
+        tail = sum(Q(1, a) for a in possible if a > cutoff)
+        check(0 < tail < previous and tail <= Q(24, root), "tail decay")
+        previous = tail
+        for y in (256, 1024, 4096):
+            actual = sum(parts[f] > cutoff for f in range(y, 2*y+1))
+            # A number divisible by a may have a larger full part.
+            bound = sum(2*y//(a*a if fault == "tail" else a)
+                        for a in possible if a > cutoff)
+            check(actual <= bound <= 2*y*tail, "tail")
+    print("Conductor tails: exact decompositions through 8192, seven cutoffs")
+
+
+def ramified_indices(fault=""):
+    # R = W + W*theta, theta^2=p, W unramified quadratic.
+    # O = Z_p[theta]. Test invertibility by the reduced norm.
+    for p, c, d, depth in ((2, -1, -1, 4), (3, -1, 0, 2), (5, 2, 0, 2)):
+        for r in range(1, depth+1):
+            residues = range(p**r)
+            norms = [x*x+d*x*y-c*y*y for x, y in product(residues, repeat=2)]
+            units = sum((a-p*b) % p != 0 for a, b in product(norms, repeat=2))
+            subunits = sum((x*x-p*y*y) % p != 0
+                           for x, y in product(residues, repeat=2))
+            index = p**(2*r) + (0 if fault == "ramified" else p**(2*r-1))
+            check(units == subunits*index, "ramified")
+    print("Ramified division indices: p=2,3,5 including four dyadic levels")
+
+
+def complex_boxes(fault=""):
+    # w=i, center 2i. Coordinates are (d,c,b+2c,a-2d).
+    # Count the dyadic layers by exact squared-distance comparisons.
+    reference = {4: [120, 28, 8], 16: [1360, 304, 48, 28, 28]}
+    scale = 8 if fault == "radius" else 4
+    for y in (4, 16, 64, 256):
+        layers = [0]*y.bit_length()
+        radius = isqrt(2*y)
+        for c, d in product(range(-radius, radius+1), repeat=2):
+            n = c*c+d*d
+            if not 0 < n <= 2*y:
+                continue
+            for h in range(-isqrt(n), isqrt(n)+1):
+                width = isqrt(n-h*h)
+                for k in range(-width, width+1):
+                    if not y <= norm((2*d+h, k-2*c, c, d)) <= 2*y:
+                        continue
+                    dist = h*h+k*k
+                    for j in range(len(layers)):
+                        if dist*scale**j > n:
+                            break
+                        layers[j] += 1
+        if y in reference:
+            check(layers == reference[y], "radius")
+        for j, count in enumerate(layers):
+            side = 2*(radius//2**j)+1
+            bound = (2*radius+1)**2*side**2
+            main_term = Q(y*y, 4**j)
+            check(count <= bound <= 32*y+256*main_term, "box volume")
+            check(count <= (0 if fault == "box" else 32*y)+256*main_term, "box")
+        # Deep layers contain exactly the matrices with u*i=2i.
+        exact = sum(y <= 2*(c*c+d*d) <= 2*y
+                    for c, d in product(range(-radius, radius+1), repeat=2))
+        check(layers[-1] == exact > 0, "deep layer")
+        total = Q(sum(layers), 1 if fault == "layers" else y)
+        check(total <= 32*len(layers)+Q(1024*y, 3) <= 400*y, "layers")
+    print("Complex boxes: four scales, exact dyadic layers and normalized sums")
+
+
+def match_size(rows):
+    # Reachable sets of occupied right vertices, allowing skipped rows.
+    states = {0}
+    for row in rows:
+        states |= {used | bit for used in states for bit in row if not used & bit}
+    return max(used.bit_count() for used in states)
+
+
+def hall(fault=""):
+    count = 0
+    for left, right in ((3, 3), (4, 2), (2, 0)):
+        for masks in product(range(1 << right), repeat=left):
+            rows = [{1 << j for j in range(right) if m & (1 << j)} for m in masks]
+            # Testing only the full left side can miss a deficient subset.
+            sizes = (0, left) if fault == "deficiency" else range(left+1)
+            deficiency = max(len(u)-len(set().union(*u))
+                             for k in sizes for u in combinations(rows, k))
+            check(match_size(rows)+deficiency == left, "deficiency")
+            dummy = {1 << (right+j) for j in range(deficiency-(fault == "dummy"))}
+            check(match_size([row | dummy for row in rows]) == left, "dummy")
+            count += 1
+    print(f"Hall: {count} exhaustive graphs, maximum matching and dummy vertices")
+
+
 def main():
     start = perf_counter()
     tests = [(matrices, ("trace", "resultant", "eigenline", "factor")),
              (coefficients, ("quotient", "propagation", "degree", "representative")),
              (orders, ("root", "index", "minor", "definite")),
-             (corrections, ("sum", "bound")), (batch, ("sieve", "cutoff"))]
+             (corrections, ("sum", "bound")), (batch, ("sieve", "cutoff")),
+             (class_numbers, ("units", "powers")), (tails, ("split", "tail")),
+             (ramified_indices, ("ramified",)), (complex_boxes, ("box", "layers", "radius")),
+             (hall, ("deficiency", "dummy"))]
     caught = assertions = 0
     for test, mutations in tests:
         before = checks
