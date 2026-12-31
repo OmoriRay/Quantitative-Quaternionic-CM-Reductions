@@ -1,11 +1,10 @@
 # Quantitative Prescribed CM Reductions for Quaternionic Abelian Surfaces
 
-Local draft, version 2.0.0, December 29, 2026.
+Preprint, version 3.0.0, January 1, 2027.
 
 **Sole responsible author** omoriray
 
 **Review status** Theorem A' and its proof are pending independent review.
-This working draft retains the version and date of the public release.
 
 Theorem A matches all but o(Y) conductors in [Y, 2Y] prime to the
 quaternion discriminant to distinct good places with optimal embeddings

@@ -8,10 +8,10 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Quantitative Prescribed CM Reductions for Quaternionic Abelian Surfaces';
-const version = '2.0.0';
-const date = 'December 29, 2026';
+const version = '3.0.0';
+const date = 'January 1, 2027';
 const author = 'omoriray';
-const isoDate = '2026-12-29';
+const isoDate = '2027-01-01';
 const python = process.platform === 'win32' ? 'python' : 'python3';
 
 function checkTree(dir) {
@@ -138,7 +138,7 @@ assert.deepEqual(pages(read('paper/main.pdf'), author),
 assert(journal === main, 'The two TeX sources must be byte-identical');
 const readme = read('README.md').split(/\r?\n/);
 assert.equal(readme[0], '# ' + title);
-assert(readme.includes('Local draft, version ' + version + ', ' + date + '.'));
+assert(readme.includes('Preprint, version ' + version + ', ' + date + '.'));
 assert(readme.includes('**Sole responsible author** ' + author));
 assert(readme.some(line => line.includes('OpenAI Codex')));
 const links = Array.from(readme.join('\n').matchAll(/\]\((paper\/[^)]+)\)/g), m => m[1]);
