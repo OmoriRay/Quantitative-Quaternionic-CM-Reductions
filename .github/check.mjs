@@ -63,8 +63,10 @@ function checkPaper(path) {
   assert.deepEqual(refs.filter(k => !labels.includes(k)), [], 'Undefined references in ' + path);
   assert.deepEqual(cites.filter(k => !keys.includes(k)), [], 'Missing citations in ' + path);
   assert.deepEqual(keys.filter(k => !cites.includes(k)), [], 'Uncited entries in ' + path);
-  assert.deepEqual(matches(/\\begin\{(?:theorem|corollary|proposition)\}\\label\{([A-Z])\}/g),
-    ['A', 'B', 'C']);
+  assert.deepEqual(matches(/\\begin\{(?:theorem|familytheorem)\}\\label\{([^}]+)\}/g),
+    ['A', 'family', 'B', 'C']);
+  assert.match(tex, /\\begin\{familytheorem\}\\label\{family\}/);
+  assert.match(tex, /\\begin\{proof\}\[Proof of Theorem~\\ref\{family\}\]/);
   assert.equal(matches(/^\\section\{([^}]*)\}/gm).length, 7);
   assert(tex.includes('\\tableofcontents') && tex.includes('scripts/verify\\_certificates.py'));
   assert.deepEqual(matches(/pdftitle=\{([^}]*)\}/g), [title]);
@@ -139,6 +141,9 @@ assert.equal(readme[0], '# ' + title);
 assert(readme.includes('Local draft, version ' + version + ', ' + date + '.'));
 assert(readme.includes('**Sole responsible author** ' + author));
 assert(readme.some(line => line.includes('OpenAI Codex')));
+const links = Array.from(readme.join('\n').matchAll(/\]\((paper\/[^)]+)\)/g), m => m[1]);
+assert.deepEqual(links.sort(), ['paper/main.pdf', 'paper/main.tex',
+  'paper/tlms-submission.pdf', 'paper/tlms-submission.tex']);
 console.log('ASCII, metadata and edition sync passed.');
 
 const result = spawnSync(python, ['-E', '-B', 'scripts/verify_certificates.py'], { stdio: 'inherit' });

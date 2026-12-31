@@ -12,6 +12,8 @@
 \setcounter{tocdepth}{1}
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{familytheorem}{Theorem}
+\renewcommand{\thefamilytheorem}{A\ensuremath{^{\prime}}}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
 \newtheorem{corollary}[lemma]{Corollary}
@@ -61,8 +63,11 @@ centralizer. The underlying primes satisfy
 \[
  Y\sqrt{\log Y}<p_f\le\exp(C h_f\log(2f)),
 \]
-where $h_f$ is the ring class number. This gives $\gg\log x/\log\log x$
-primes up to $x$. The matching uses a height comparison and the growth
+where $h_f$ is the ring class number. For any fixed finite family of
+pairwise nonisomorphic such fields the places can be chosen jointly distinct for
+all but $o(Y)$ field-conductor pairs, with each pair's own class number.
+For one field this gives $\gg\log x/\log\log x$ primes up to $x$.
+The matching uses a height comparison and the growth
 of the first minimum of equivariant Hom lattices. Independently, for
 admissible squarefree conductors we bound the individual truncated
 mean of local contact at every rational prime by
@@ -128,6 +133,31 @@ Each rational prime recurs at most $[F:\Q]$ times. In the ordinary
 case $R_{w_f}=\iota_f(\OO_f)$. In the supersingular case the
 embedding is optimal inside a definite quaternion order.
 
+\begin{familytheorem}\label{family}
+\textup{(Simultaneous matching for a fixed finite family)}
+Fix a set $\mathcal K$ of $r\ge1$ pairwise nonisomorphic imaginary
+quadratic fields admitting embeddings into $B$. Write
+$\OO_{K,f}=\Z+f\OO_K$ and $h_{K,f}=|\Pic(\OO_{K,f})|$.
+For any $Z$ as in Theorem~\ref{A}, all but $o(Y)$ rows
+$(K,f)\in\mathcal K\times\mathcal D_Y$ can be assigned jointly
+distinct good places $w=w_{K,f}$ of the original $F$ and embeddings
+$\iota:K\hookrightarrow R_w\otimes\Q$ satisfying
+\[
+ Z<p_w\le\exp(C h_{K,f}\log(2f)),\qquad
+ \iota(K)\cap R_w=\iota(\OO_{K,f}),
+\]
+where $p_w$ lies below $w$. One constant $C$ works for the entire
+family and depends only on the fixed data, including $\mathcal K$.
+\end{familytheorem}
+
+Separate matchings need not combine. If rows $a_i,b_i$ in two
+families each have only the neighbor $w_i$, with the $w_i$ distinct,
+each family has a perfect matching onto these places but their union
+misses half the rows. We control this obstruction by comparing deep
+contacts across fields over a single place of $F$. A rational prime
+can still occur up to $[F:\Q]$ times. The following count concerns
+the original single field $K$.
+
 \begin{corollary}\label{count}
 For all sufficiently large $x$,
 \[
@@ -158,7 +188,7 @@ both volumes and mixed minors. We include the discriminant primes
 via uniformization. For matching, uniform growth of the first
 minimum makes the contribution of each large prime negligible
 even after truncation at a multiple of $\log Y$.
-Theorem~\ref{A} uses no part of Theorem~\ref{C}.
+Theorems~\ref{A} and~\ref{family} use no part of Theorem~\ref{C}.
 
 \subsection{Local quantities}
 On the compact coarse Shimura curve $X=X^B$ let $x_0$ denote the
@@ -191,8 +221,8 @@ out the pole and the smooth charts below. Put
 Take $L$ sufficiently large in terms of $S$. We call these conductors
 admissible, also without specifying a dyadic interval.
 Implicit constants in Theorems~\ref{B} and~\ref{C} may also depend
-on this fixed cutoff $L$, while $C$ in Theorem~\ref{A} remains
-independent of $L$.
+on this fixed cutoff $L$. The constants $C$ in Theorems~\ref{A}
+and~\ref{family} are independent of $L$.
 
 \begin{theorem}\label{B}
 A direction is the embedded quadratic subfield of the marked
@@ -1563,6 +1593,121 @@ multiplicity gives $\gg Y$ distinct primes. Take
 $Y=\lfloor\log x/(2C'\log\log x)\rfloor$.
 \end{proof}
 
+\subsection{Simultaneous matching}
+\begin{proof}[Proof of Theorem~\ref{family}]
+For each $K$ choose its embedding, full packets $P_{K,f}$ and
+function $G_K$ with pole divisor $m_K x_0$ as in Sections~1 and~2.
+Use a common finite Galois extension $E/\Q$ containing $F$ and
+defining the auxiliary data, and a common $S$ containing all the
+required exceptions. The geometric packets may range over extensions
+of $E$. Write $\lambda_{K,v}=\log^+|G_K|_v$ and $H_{K,v}(f)$
+for its mean on $P_{K,f}$. Equation
+\eqref{global} applies to each packet, with the same weights $n_v$.
+Take the minimum $c>0$ in \eqref{transfer} and the maximum $C$ in
+\eqref{ceiling} over the fields, before choosing $L$. Join each row
+to all places satisfying the theorem with this $C$. The graph is
+finite. For large $Y$, $p>Z$ implies $p>2Y$ and $p\notin S$.
+Thus $H_{K,v}(f)>0$ at $v\mid p$ gives an edge to $w=v|_F$ by
+the specialization argument of Section~6.4, including maximality
+at $p$ and saturation at every other prime.
+
+\smallskip
+\noindent\emph{Exceptional rows above the cutoff.}
+Choose each $T_K$ large enough for all the one-field deletions
+of Sections~6.1 and~6.3 for $G_K$, with $T_K/m_K>4$.
+Call a row exceptional over $w$ if at some $v\mid w$ a member
+of its packet satisfies $\lambda_{K,v}(x)>T_K\log(2f)$.
+We claim that for $p_w>Z$ there is at most one such row.
+
+Indeed, transport any two witnesses over $w$ by the construction
+in the proof of Lemma~\ref{oneplace}. Over a fixed embedding of
+$F$ at $w$ we may realize each $v$ in $\C_p$, since conjugation
+permutes the corresponding full packet. Relabeling the actions
+and restoring the canonical polarizations identifies the marked
+discs with one disc of the same special pair, preserving the
+commuting orders. The pole lifts coincide there, say at $t_0$,
+and the residual signs act trivially. By Section~3.4 and invariance
+under integral parameter change, the two parameters $t_i$ satisfy
+\[
+ v_p(t_i-t_0)\log p
+ =\lambda_{K_i,v_i}(x_i)/m_{K_i}
+ >(T_{K_i}/m_{K_i})\log(2f_i).
+\]
+This compares depths even for different functions and different
+extensions of $w$.
+
+In the ordinary case the rational centralizer is the image of
+each field and its integral order is the image of each exact
+order. Hence the fields are isomorphic and the conductors agree.
+In the supersingular case equal rational subfields likewise give
+the same field in $\mathcal K$ and, by saturation and $p\nmid f_1f_2$,
+the same conductor. For distinct subfields take the specialized
+generators of discriminants $\Delta_i=d_{K_i}f_i^2$.
+The commutator lies in the radical at $p$, so \eqref{comm} gives
+\[
+ pD\le N\le |\Delta_1\Delta_2|/4\ll_{\mathcal K}Y^4.
+\]
+Consequently \eqref{general}, valid also for different fields, gives
+for $d=v_p(t_1-t_2)$
+\[
+ d\log p\le\tfrac12\log(N/D)+\tfrac12\log p
+ \le\log(N/D)\le4\log Y+O_{\mathcal K}(1).
+\]
+But the ultrametric inequality gives $d\log p>\tau\log(2Y)$
+with $\tau=\min_{K\in\mathcal K}(T_K/m_K)>4$ fixed.
+This is impossible for large $Y$, proving the claim.
+
+\smallskip
+\noindent\emph{Height sums and deficiency.}
+Fix $L$ and restrict to $\mathcal K\times\mathcal B_Y(L)$ using
+the common $S$. Choose one factorization $f=ab$ per conductor
+as in Lemma~\ref{approx} and apply its estimates separately for
+each field. At infinity and at primes in $S$ or dividing $a$,
+Section~6.1 and Lemma~\ref{fixedtransfer} delete
+$O_L(1)$ rows per field and leave cost $O_L(Y)$. The auxiliary
+caps for the transferred centers can depend on $a,v$.
+Primes dividing $b$ cost $O_L(Y\log\log(3Y))$ by Section~3.5
+since $p\Vert f$ there. For $p\le Z$, $p\notin S$, $p\nmid f$,
+Section~6.3 deletes at most one exceptional row per $v$ per field,
+at cost $O(r[E:\Q]\pi(Z))=o(Y)$. The fixed primes $p\le L$,
+ordinary places and supersingular places then have the bounds
+of Section~6.4, using \eqref{zero} for the last group.
+Thus the combined deletion set $D_0$ has size $o_L(Y)$ and the
+remaining weighted sum at infinity and below the cutoff is
+$o_L(Y\log Y)$ on every subset. Here and below the family is fixed.
+
+For any deficient subset $U$ of the restricted rows we have
+$|N(U)|<|U|\le 2rY$. From $U\setminus D_0$ remove rows exceptional
+over any $w\in N(U)$. By the claim the remainder $U'$ satisfies
+\[
+ |U'|\ge |U|-|N(U)|-|D_0|.
+\]
+All positive terms above $Z$ on $U'$ lie over $N(U)$ and equal
+their capped values. For each $w\in N(U)$ over $p$, positivity
+and Lemma~\ref{uniform} bound their weighted sum over $w$ by
+\[
+ \sum_{v\mid w}n_v\sum_{K\in\mathcal K}
+    \sum_{f\in\mathcal B_Y(L)}H_{K,v}^{T_K}(f)
+ \le \frac{[F_w:\Q_p]}{[F:\Q]}\,o_L(\log Y)
+ =o_L(\log Y)
+\]
+uniformly in $w$, since the sum over fields is finite. Thus the
+total above $Z$ is at most $2rY\,o_L(\log Y)=o_L(Y\log Y)$.
+Summing \eqref{global} on $U'$ and applying \eqref{transfer} yields
+$c|U'|\log Y\le o_L(Y\log Y)$ uniformly in $U$. This bounds the
+restricted deficiency by $o_L(Y)$.
+
+Let $d(Y)$ be the maximum deficiency of the full graph, including
+the empty subset. Restriction loses at most $r\eta(L)Y$ rows by
+Lemma~\ref{approx} and can only shrink the neighborhood. The graph
+uses the same $C$ for every $L$, so
+\[
+ 0\le\limsup_{Y\to\infty}d(Y)/Y\le r\eta(L).
+\]
+Letting $L\to\infty$ gives $d(Y)=o(Y)$. The dummy vertices in
+the proof of Theorem~\ref{A} now give the simultaneous matching.
+\end{proof}
+
 \section{Individual truncated means}
 \subsection{A pointwise Hecke estimate}
 We prove Theorem~\ref{C}. Let $J$ be the definite algebra of
@@ -1712,6 +1857,8 @@ including linear terms at $p=2,3,5$, with both dyadic differents.
 Further tests compare class numbers with reduced forms, bound
 the conductor tail, enumerate ramified units, count real lattice
 boxes and layers, and test Hall deficiency with dummy vertices.
+For Theorem~\ref{family} we check cross-field commutator and depth
+bounds and finite graphs with places shared between fields.
 The program also perturbs the formulas to test rejection. These are
 checks of normalizations and finite arithmetic only.
 

@@ -192,6 +192,16 @@ def in_order(x, t):
     return all(i.denominator == 1 for i in coords)
 
 
+def order_basis(d, t):
+    check((t*t+d) % 43 == 0, "root")
+    basis = [(1, 0, 0, 0), (Q(1, 2), Q(1, 2), 0, 0),
+             (0, 0, 1, 0), (Q(t, 2), Q(t, 86), Q(1, 2), Q(1, 86))]
+    for x, y in product(basis, repeat=2):
+        check(in_order(multiply(x, y, d), t), "closure")
+    check(det(gram(basis, d)) == d*d, "maximal order")
+    return basis
+
+
 def definite_pair(basis, d, p, t, fault):
     # beta2 = (d+1 + (1-d)i - 2ij)/2, with conductor d+1.
     x = basis[1]
@@ -218,16 +228,11 @@ def orders(fault=""):
             div = int(p == moving)
             d = p*db if div else db//p
             t = roots[d] + (fault == "root")
-            check((t*t+d) % 43 == 0, "root")
             # Every prime dividing d is inert in Q(sqrt(-43)).
             for l in (2, 3, 5, 7):
                 if d % l == 0:
                     check(all((i*i-i+11) % l for i in range(l)), "Hilbert")
-            basis = [(1, 0, 0, 0), (Q(1, 2), Q(1, 2), 0, 0),
-                     (0, 0, 1, 0), (Q(t, 2), Q(t, 86), Q(1, 2), Q(1, 86))]
-            for x, y in product(basis, repeat=2):
-                check(in_order(multiply(x, y, d), t), "closure")
-            check(det(gram(basis, d)) == d*d, "maximal order")
+            basis = order_basis(d, t)
             if div:
                 definite_pair(basis, d, p, t, fault)
             for r in range(6):
@@ -244,6 +249,57 @@ def orders(fault=""):
                           "sharpness")
                 total += 1
     print(f"Definite maximal orders: {total} lattices, all mixed 3-minors and volumes")
+
+
+def cross_fields(fault=""):
+    db, p, y = 6, 37, 7
+    d = db*p
+    basis = order_basis(d, 6)
+    for l in (2, 3, p):
+        check(all((i*i-i+11) % l for i in range(l)), "Hilbert")
+
+    def generator(a, c, disc, f):
+        # Primitive coordinates modulo Z give the full intersection order.
+        x = tuple(a*u+c*v for u, v in zip(basis[1], basis[2]))
+        rad = disc if disc % 4 == 1 else disc//4
+        check((disc == rad or (disc == 4*rad and rad % 4 in (2, 3)))
+              and all(q == l for l, q in prime_powers(-rad)), "fundamental")
+        delta = 4*x[0]**2-2*gram([x], d)[0][0]
+        check(gcd(a, c) == gcd(f, db) == 1 and y <= f <= 2*y < p
+              and delta == disc*f*f and pow(disc, (p-1)//2, p) == p-1, "exact order")
+        return x, delta
+
+    # Both fields are inert at p. Test (length) and (general) without logs.
+    pairs = [((12, -5, -168, 13), (29, -2, -235, 13)),
+             ((1, -1, -19, 7), (46, -9, -964, 13)),
+             ((94, -11, -2884, 13), (39, 10, -3147, 7))]
+    for depth, (left, right) in enumerate(pairs, 1):
+        x, delta1 = generator(*left)
+        z, delta2 = generator(*right)
+        xz, zx = multiply(x, z, d), multiply(z, x, d)
+        comm = tuple(u-v for u, v in zip(xz, zx))
+        n = gram([comm], d)[0][0]/2
+        b = 4*(xz[0]-x[0]*z[0])
+        product_disc = delta1*(delta1 if fault == "cross" else delta2)
+        check(left[2] != right[2] and 4*n == product_disc-b*b
+              and n > 0 and n % d == 0, "cross")
+        # z belongs to Z_p[x] + p^k R iff the coordinate determinant vanishes mod p^k.
+        minor = det((left[:2], right[:2]))
+        check(minor % p**(depth-1) == 0 and minor % p**depth != 0, "filtration")
+        power = dict(prime_powers(int(n)))[p]
+        check(power == p**(2*depth-1+(fault == "length"))
+              and p**(2*depth) <= p*n/db <= (n/db)**2, "length")
+        # Model two contacts with a common center, in units of log p.
+        contacts = [(7, 7*depth, left[3]), (11, 11*(depth+1), right[3])]
+        common = min(Q(value, 1 if fault == "normalize" else m)
+                     for m, value, f in contacts)
+        check(common == depth and p**depth <= n/db
+              and n <= 4*abs(left[2]*right[2])*y**4, "normalize")
+        # T = 4m + 1. Compare the two exceptional inequalities exactly.
+        slope = 2 if fault == "threshold" else 4
+        check(sum(p**value > (2*f)**(slope*m+1) for m, value, f in contacts) <= 1,
+              "threshold")
+    print("Cross-field orders: p=37, exact inert depths 1,2,3 and normalized bounds")
 
 
 def corrections(fault=""):
@@ -459,15 +515,72 @@ def hall(fault=""):
     print(f"Hall: {count} exhaustive graphs, maximum matching and dummy vertices")
 
 
+def family_hall(fault=""):
+    # a_i and b_i have just w_i. Separate maximum sizes cannot be added.
+    for n in range(1, 6):
+        block = [{1 << i} for i in range(n)]
+        separate = 2*match_size(block)
+        joint = separate if fault == "union" else match_size(block+block)
+        check(separate == 2*n and joint == n, "union")
+
+    # Two F-places of degrees 1 and 2 over one prime. In Galois E of degree
+    # 12 all six v have degree 2, giving two and four extensions respectively.
+    # Entries model one contact per row at v, with cap 3 and height floor 1.
+    fields = ("a", "b")
+    rows = list(product(fields, range(1, 4)))
+    a1, a2, a3, b1, b2, b3 = rows
+    low = {a3}
+    places = {1: ({a1: 8, b2: 3}, {b2: 7} if fault == "fiber" else {a1: 8, b2: 3}),
+              2: ({b1: 9, a2: 3, b3: 3}, {a2: 3, b3: 3})*2}
+    weights = {1: Q(1, 3), 2: Q(2, 3)}
+    local_weight = Q(2, 6 if fault == "weights" else 12)
+    edges = {row: set() for row in rows}
+    exceptional, bounds = {}, {}
+    combine = max if fault == "mass" else sum
+    for w, extensions in places.items():
+        exceptional[w] = set()
+        bounds[w] = 0
+        for contacts in extensions:
+            for row, value in contacts.items():
+                edges[row].add(1 if fault == "prime" else w)
+                if value > 3:
+                    exceptional[w].add(row)
+            masses = [sum(min(value, 3) for (k, f), value in contacts.items() if k == field)
+                      for field in fields]
+            bounds[w] += weights[w]*combine(masses)/len(extensions)
+        check(len(exceptional[w]) <= 1, "fiber")
+    check(match_size(edges.values()) == 2, "prime")
+    deficient = 0
+    for size in range(1, len(rows)+1):
+        for subset in combinations(rows, size):
+            neighbors = set().union(*(edges[row] for row in subset))
+            if len(neighbors) >= size:
+                continue
+            deficient += 1
+            removed = set().union(*(exceptional[w] for w in neighbors))
+            kept = set(subset)-low if fault == "residual" else set(subset)-low-removed
+            check(len(kept) >= size-len(neighbors)-len(low), "deletion")
+            # Compute the residual uncapped mass independently with local degrees.
+            terms = [value for w in neighbors for contacts in places[w]
+                     for row, value in contacts.items() if row in kept]
+            total = local_weight*sum(terms)
+            check(len(kept) <= total and all(value <= 3 for value in terms), "residual")
+            check(total <= sum(bounds[w] for w in neighbors),
+                  "weights" if fault == "weights" else "mass")
+    print(f"Joint Hall: five shared-neighbor graphs, {deficient} deficient subsets with weights")
+
+
 def main():
     start = perf_counter()
     tests = [(matrices, ("trace", "resultant", "eigenline", "factor")),
              (coefficients, ("quotient", "propagation", "degree", "representative")),
              (orders, ("root", "index", "minor", "definite")),
+             (cross_fields, ("cross", "length", "normalize", "threshold")),
              (corrections, ("sum", "bound")), (batch, ("sieve", "cutoff")),
              (class_numbers, ("units", "powers")), (tails, ("split", "tail")),
              (ramified_indices, ("ramified",)), (complex_boxes, ("box", "layers", "radius")),
-             (hall, ("deficiency", "dummy"))]
+             (hall, ("deficiency", "dummy")),
+             (family_hall, ("union", "fiber", "prime", "residual", "weights", "mass"))]
     caught = assertions = 0
     for test, mutations in tests:
         before = checks
